@@ -20,9 +20,12 @@ body{overflow-x:hidden}
 
 
 [hidden]{display:none!important}.live-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.live-tools .button{min-height:34px;padding:6px 12px;font-size:12px}.live-tools small{color:var(--muted)}.login-form{max-width:460px;display:grid;gap:14px}.login-form input{width:100%}.editor-fields{border:0;margin:0;padding:0;min-width:0}.admin-wrap .session-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.button:disabled{opacity:.55;cursor:wait}.save-bar{position:sticky;bottom:0;background:#191919f5;border:1px solid var(--border);border-radius:6px;padding:16px;z-index:10}.save-bar p{margin:8px 0 0}.admin-wrap .section{padding-top:12px}
+
+.schedule-row>div{min-width:0;overflow-wrap:anywhere}.event-name{font-size:13px;color:var(--gold);margin-top:3px}.schedule-detail{font-size:12px;color:var(--muted);margin-top:3px}.schedule-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}.week-link{border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 10px;border-radius:4px;font-size:12px;white-space:nowrap}.week-link:hover{background:#83b5b015}.event-select{display:grid;gap:5px;min-width:230px;font-size:12px;color:var(--muted);max-width:100%}.event-select select{width:100%;min-width:0}.admin-wrap #weekly-editor h4{margin:20px 0 8px;color:var(--gold)}.admin-wrap #week-picker{max-width:320px}.admin-wrap #weekly-editor{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+@media(max-width:620px){.schedule-row{grid-template-columns:1fr}.schedule-actions{justify-content:flex-start}.event-select{width:100%}.schedule-row>div{grid-column:1}}
 </style></head><body><header class="site-header"><a class="brand" href="index.html"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early's World Of Golf</strong><small>Season Nine</small></span></a><a href="index.html">Return to website</a></header><main class="admin-wrap"><h1>Tour administration</h1>
 <section class="panel" id="login-panel"><h2>Administrator sign in</h2><p class="muted">Only approved tour administrators can make changes.</p><form class="login-form" id="login-form"><label>Email address<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="button" id="login-submit" type="submit">Sign in</button><p id="login-status" role="status"></p></form></section>
-<div id="editor" hidden><div class="session-bar"><span id="signed-in" class="muted"></span><button id="sign-out" class="button secondary" type="button">Sign out</button></div><p class="notice">Changes are public after saving. Enter public gamertags and competition information only. Save before leaving this page.</p><fieldset class="editor-fields" id="editor-fields"><section class="panel"><h2>Qualifying players</h2><p class="muted">Enter scores relative to par (e.g. -4, 0, +2). Leave unfinished rounds blank.</p><div class="actions"><button class="button secondary" id="add-player">+ Add player</button></div><div class="admin-scroll"><table><thead><tr><th>Player / gamertag</th><th>Platform</th><th>Round 1</th><th>Round 2</th><th>Remove</th></tr></thead><tbody id="players"></tbody></table></div><label class="check"><input type="checkbox" id="finalised"> Finalise qualifying results and assign leagues</label><p id="preview" class="note"></p></section><section class="panel"><h2>Round conditions</h2><div id="conditions"></div></section><section class="panel"><h2>Announcements</h2><div id="announcements"></div><button class="button secondary" id="add-news">+ Add announcement</button></section></fieldset><div class="save-bar"><div class="actions"><button class="button" id="save-scores" type="button">Save and publish changes</button><button class="button secondary" id="reload-data" type="button">Reload saved data</button><span class="muted" id="save-indicator"></span></div><p role="status" id="status"></p></div></div></main><script>
+<div id="editor" hidden><div class="session-bar"><span id="signed-in" class="muted"></span><button id="sign-out" class="button secondary" type="button">Sign out</button></div><p class="notice">Changes are public after saving. Enter public gamertags and competition information only. Save before leaving this page.</p><fieldset class="editor-fields" id="editor-fields"><section class="panel"><h2>Qualifying players</h2><p class="muted">Enter scores relative to par (e.g. -4, 0, +2). Leave unfinished rounds blank.</p><div class="actions"><button class="button secondary" id="add-player">+ Add player</button></div><div class="admin-scroll"><table><thead><tr><th>Player / gamertag</th><th>Platform</th><th>Round 1</th><th>Round 2</th><th>Remove</th></tr></thead><tbody id="players"></tbody></table></div><label class="check"><input type="checkbox" id="finalised"> Finalise qualifying results and assign leagues</label><p id="preview" class="note"></p></section><section class="panel"><h2>Qualifying round conditions</h2><div id="conditions"></div></section><section class="panel" id="weekly-events"><h2>Weekly tournaments &amp; course conditions</h2><p class="muted">Select any week to update its event name, dates and individual round settings. Switching weeks retains your unsaved edits; save to publish them all.</p><label for="week-picker">Select week<select id="week-picker"></select></label><div id="weekly-editor"></div></section><section class="panel"><h2>Announcements</h2><div id="announcements"></div><button class="button secondary" id="add-news">+ Add announcement</button></section></fieldset><div class="save-bar"><div class="actions"><button class="button" id="save-scores" type="button">Save and publish changes</button><button class="button secondary" id="reload-data" type="button">Reload saved data</button><span class="muted" id="save-indicator"></span></div><p role="status" id="status"></p></div></div></main><script>
 const TOUR_API=(()=>{
  const base='https://qweblaaktpeqmjjmtsep.supabase.co';
  const key='sb_publishable_csWdoIA6TMgvyuOJBGcv4A_XL_q1UfS';
@@ -90,11 +93,37 @@ const api={leagues,rankPlayers,fmt,complete};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.TOUR_RULES=api;
 })(globalThis);
 
+
+// A backward-compatible optional field in the existing shared competition record.
+const TOUR_WEEKS=(()=>{
+ const blank=week=>({week,name:"",startDate:"",endDate:"",conditions:[{},{}]});
+ function normalise(weeks){
+  const supplied=Array.isArray(weeks)?weeks:[];
+  return Array.from({length:10},(_,i)=>{
+   const week=i+1,p=supplied.find(w=>w&&w.week===week);
+   if(!p)return blank(week);
+   return {...blank(week),...p,week,conditions:[0,1].map(j=>p.conditions?.[j]&&typeof p.conditions[j]==="object"&&!Array.isArray(p.conditions[j])?{...p.conditions[j]}:{})};
+  })
+ }
+ const label=w=>"Week "+w+(w===5?" · Major":w===10?" · Finale":"");
+ function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const t=new Date(s+"T00:00:00Z");return !Number.isNaN(t.valueOf())&&t.toISOString().slice(0,10)===s}
+ function validate(weeks){
+  for(const w of weeks){
+   if(w.startDate&&!validDate(w.startDate)||w.endDate&&!validDate(w.endDate))return label(w.week)+": enter a valid date.";
+   if(w.startDate&&w.endDate&&w.startDate>w.endDate)return label(w.week)+": the end date must not be before the start date.";
+  }
+  return "";
+ }
+ function date(s){if(!validDate(s))return "";return new Date(s+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+ function dateRange(w){const a=date(w.startDate),b=date(w.endDate);return a&&b?(a===b?a:a+" – "+b):a?"Starts "+a:b?"Ends "+b:"Dates TBC"}
+ return {normalise,label,validate,dateRange};
+})();
+
 </script>
 <script>
 const $=id=>document.getElementById(id);
 const {rankPlayers}=window.TOUR_RULES;
-let data=null,revision=null,session=null,dirty=false,busy=false,refreshing=null;
+let data=null,revision=null,session=null,dirty=false,busy=false,refreshing=null,editWeek=1;
 const fields=[["course","Course"],["weather","Weather"],["wind","Wind speed / direction"],["greenSpeed","Green speed"],["greenFirmness","Green firmness"],["fairwayFirmness","Fairway firmness"],["timeOfDay","Time of day"],["pinPosition","Pin position"],["notes","Other settings"]];
 function el(tag,props={},children=[]){const e=document.createElement(tag);Object.assign(e,props);e.append(...children);return e}
 function status(id,text,isError=false){$(id).textContent=text;$(id).className=isError?"error":"success"}
@@ -117,6 +146,21 @@ function renderPlayers(){
 function renderConditions(){
  $("conditions").replaceChildren(...[0,1].map(i=>el("div",{},[el("h3",{textContent:"Round "+(i+1)}),el("div",{className:"field-grid"},fields.map(([k,label])=>field(label,data.conditions[i][k],v=>data.conditions[i][k]=v)))])));
 }
+function renderWeek(){
+ const week=data.weeks[editWeek-1];
+ $("week-picker").value=String(editWeek);
+ const info=el("div",{className:"field-grid"},[
+  field("Event name",week.name,v=>week.name=v),
+  field("Start date",week.startDate,v=>week.startDate=v,"date"),
+  field("End date",week.endDate,v=>week.endDate=v,"date")
+ ]);
+ $("weekly-editor").replaceChildren(el("h3",{textContent:TOUR_WEEKS.label(editWeek)}),info,
+  el("p",{className:"note",textContent:editWeek===5?"Double points · No promotion or relegation":editWeek===10?"Double points · Season finale":"Standard points"}),
+  ...[0,1].map(i=>el("div",{},[el("h4",{textContent:"Round "+(i+1)+" conditions"}),el("div",{className:"field-grid"},fields.map(([k,label])=>field(label,week.conditions[i][k],v=>week.conditions[i][k]=v)))]))
+ );
+}
+$("week-picker").replaceChildren(...Array.from({length:10},(_,i)=>el("option",{value:String(i+1),textContent:TOUR_WEEKS.label(i+1)})));
+$("week-picker").addEventListener("change",e=>{editWeek=Number(e.target.value);renderWeek()});
 function renderNews(){
  $("announcements").replaceChildren(...data.announcements.map((n,i)=>{
   const message=el("textarea",{value:n.message,maxLength:5000});message.addEventListener("input",()=>{n.message=message.value;change()});
@@ -125,9 +169,9 @@ function renderNews(){
  }));
 }
 function applyRow(row){
- revision=row.revision;data=JSON.parse(JSON.stringify(row.payload));
+ revision=row.revision;data=JSON.parse(JSON.stringify(row.payload));data.weeks=TOUR_WEEKS.normalise(data.weeks);
  if(revision===0&&!data.announcements.length)data.announcements.push({...TOUR_API.defaultAnnouncement});
- $("finalised").checked=data.finalised;renderPlayers();renderConditions();renderNews();dirty=false;
+ $("finalised").checked=data.finalised;renderPlayers();renderConditions();renderWeek();renderNews();dirty=false;
  $("save-indicator").textContent="Loaded revision "+revision;
 }
 function setSession(result){
@@ -164,6 +208,7 @@ $("save-scores").addEventListener("click",async()=>{
  for(const p of data.players){p.name=p.name.trim();if(!p.name)return status("status","Enter a name for every player.",true);if([p.r1,p.r2].some(n=>n!==null&&!Number.isSafeInteger(n)))return status("status","Round scores must be whole numbers or blank.",true)}
  if(new Set(data.players.map(p=>p.name.toLowerCase()+"|"+p.platform)).size!==data.players.length)return status("status","Duplicate player and platform. Remove the duplicate.",true);
  if(data.announcements.some(n=>!n.title.trim()||!n.message.trim()||!n.date))return status("status","Complete every announcement.",true);
+ const scheduleError=TOUR_WEEKS.validate(data.weeks);if(scheduleError)return status("status",scheduleError,true);
  data.finalised=$("finalised").checked;const ranked=rankPlayers(data.players);
  if(data.finalised&&(!ranked.completed||ranked.boundaryTie))return status("status","Cannot finalise without completed results or while a league boundary tie is unresolved.",true);
  setBusy(true);status("status","Saving…");
@@ -178,7 +223,7 @@ $("save-scores").addEventListener("click",async()=>{
 $("sign-out").addEventListener("click",async()=>{
  if(busy||dirty&&!confirm("Sign out and discard unsaved changes?"))return;
  setBusy(true);const access=session?.access;session=null;data=null;revision=null;dirty=false;
- $("players").replaceChildren();$("conditions").replaceChildren();$("announcements").replaceChildren();$("signed-in").textContent="";$("editor").hidden=true;$("login-panel").hidden=false;
+ $("players").replaceChildren();$("conditions").replaceChildren();$("weekly-editor").replaceChildren();$("announcements").replaceChildren();$("signed-in").textContent="";$("editor").hidden=true;$("login-panel").hidden=false;
  try{if(access)await TOUR_API.logout(access);status("login-status","Signed out.")}catch{status("login-status","Signed out locally. Server sign-out could not be confirmed.",true)}finally{setBusy(false)}
 });
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
