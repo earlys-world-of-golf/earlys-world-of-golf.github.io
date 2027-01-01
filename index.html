@@ -24,19 +24,23 @@ body{overflow-x:hidden}
 
 .schedule-row>div{min-width:0;overflow-wrap:anywhere}.event-name{font-size:13px;color:var(--gold);margin-top:3px}.schedule-detail{font-size:12px;color:var(--muted);margin-top:3px}.schedule-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}.week-link{border:1px solid var(--teal);color:var(--teal);background:transparent;padding:6px 10px;border-radius:4px;font-size:12px;white-space:nowrap}.week-link:hover{background:#83b5b015}.event-select{display:grid;gap:5px;min-width:230px;font-size:12px;color:var(--muted);max-width:100%}.event-select select{width:100%;min-width:0}.admin-wrap #weekly-editor h4{margin:20px 0 8px;color:var(--gold)}.admin-wrap #week-picker{max-width:320px}.admin-wrap #weekly-editor{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
 @media(max-width:620px){.schedule-row{grid-template-columns:1fr}.schedule-actions{justify-content:flex-start}.event-select{width:100%}.schedule-row>div{grid-column:1}}
+
+.discord-join{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--teal);border-radius:5px;color:var(--teal)!important;font-weight:700;padding:8px 12px;white-space:nowrap}.discord-join:hover{background:#83b5b018}.result-filters{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 15px}.result-filters label{min-width:200px;flex:1;max-width:340px}.weekly-score-table{min-width:960px}.weekly-score-table select{max-width:190px;font-size:12px}.weekly-score-table input[type=number]{width:70px}.weekly-score-table .note{margin:0;font-size:11px}.weekly-score-table label.check{white-space:nowrap;margin:0}.admin-result-panel{margin-top:22px;border-top:1px solid var(--border);padding-top:18px}.admin-result-panel h3{margin-top:0}.admin-wrap .midseason-fields{border:1px solid var(--border);padding:14px;border-radius:6px;margin-top:14px}.admin-wrap .midseason-fields h4{margin-top:0}.admin-wrap .midseason-fields input,.admin-wrap .midseason-fields select{width:100%}
+@media(max-width:1180px){.mobile-menu{display:block;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:5px;padding:8px 12px}.site-header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:18px 24px;flex-direction:column;align-items:stretch;gap:18px;border-bottom:1px solid var(--border)}.site-header nav.open{display:flex}.site-header nav .discord-join{align-self:flex-start}}
+@media(max-width:620px){.result-filters label{max-width:100%;min-width:100%}}
 </style></head>
 <body>
-<header class="site-header"><a class="brand" href="#home"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early's World Of Golf</strong><small>PGA TOUR 2K25 · Season Nine</small></span></a><button id="menu" class="mobile-menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#qualifying">Qualifying</a><a href="#leagues">Leagues</a><a href="#conditions">Conditions</a><a href="#season">Season hub</a><a href="#rules">Rules</a><a href="#announcements">News</a></nav></header>
+<header class="site-header"><a class="brand" href="#home"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early's World Of Golf</strong><small>PGA TOUR 2K25 · Season Nine</small></span></a><button id="menu" class="mobile-menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#qualifying">Qualifying</a><a href="#weekly-results">Weekly results</a><a href="#leagues">Leagues</a><a href="#conditions">Conditions</a><a href="#season">Season hub</a><a href="#rules">Rules</a><a href="#announcements">News</a><a class="discord-join" href="https://discord.gg/EXBFMZg7M" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></nav></header>
 <main id="home">
 <section class="hero"><img src="assets/season-nine.webp" alt="Early1981's World of Golf Season Nine: Snakes and Ladders — official season artwork" width="1920" height="1080"><div class="hero-copy"><div><span class="kicker">SEASON NINE · SNAKES &amp; LADDERS</span><h1>The qualifying event</h1><p>4–10 January 2027 · Two rounds · All platforms</p></div><a class="button" href="#qualifying">View qualifying leaderboard →</a></div></section>
 <div class="wrap"><p id="data-warning" role="status"></p>
 <section class="metrics" aria-label="Season overview"><div><small>FORMAT</small><strong>10 weeks</strong></div><div><small>ROUNDS PER EVENT</small><strong>2</strong></div><div><small>SUB-LEAGUES</small><strong>6</strong></div><div><small>ENTRY FEE</small><strong>0 VC</strong></div></section>
 <section id="qualifying"><div class="section-head"><div><span class="kicker">4–10 JANUARY 2027</span><h2>Qualifying leaderboard</h2><p>Lowest combined score wins. Ties are decided by the lowest first-round score.</p></div><span id="qual-status" class="tag">Connecting…</span></div>
 <div class="live-tools"><small id="live-status" role="status">Connecting to competition database…</small><button class="button secondary" id="refresh-scores">Refresh scores</button></div><div class="toolbar"><label class="sr-only" for="player-search">Find a player</label><input id="player-search" type="search" placeholder="Find a player…"><span id="qual-count" class="muted"></span></div><div class="table-scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Platform</th><th>R1</th><th>R2</th><th>Total</th><th id="league-col">Projected league</th></tr></thead><tbody id="qual-rows"></tbody></table></div><p class="note" id="qual-note">League placements are provisional until qualification is finalised.</p></section>
-<section id="leagues"><div class="section-head"><div><span class="kicker">SNAKES &amp; LADDERS</span><h2>Sub-leagues</h2><p>Players will be assigned after the qualifying event.</p></div></div><div id="league-grid" class="league-grid"></div><div class="panel"><h3>Season standings</h3><div class="empty">Season points will be displayed once weekly events begin and the official points system is confirmed.</div></div></section>
+<section id="weekly-results"><div class="section-head"><div><span class="kicker">SEASON NINE</span><h2>Weekly event leaderboard</h2><p>Filter overall results or by the league played that week.</p></div><span class="tag" id="weekly-result-status">Awaiting event</span></div><div class="result-filters"><label class="event-select">Event<select id="results-week"></select></label><label class="event-select">League<select id="results-league"></select></label></div><div class="table-scroll"><table class="weekly-score-table"><thead><tr><th>Pos</th><th>Player</th><th>Event league</th><th>R1</th><th>R2</th><th>Total</th><th>Points</th><th>League movement</th></tr></thead><tbody id="weekly-result-rows"></tbody></table></div><p class="note">Weekly ties share a finishing position unless an official tiebreak is confirmed. League movements are published after the event is finalised.</p></section><section id="leagues"><div class="section-head"><div><span class="kicker">SNAKES &amp; LADDERS</span><h2>Sub-leagues</h2><p id="league-caption">Players will be assigned after the qualifying event.</p></div></div><div id="league-grid" class="league-grid"></div><div class="panel" id="season-standings"><div class="section-head"><div><h3>Season standings</h3><p id="standings-note">Points from finalised weekly events.</p></div><label class="event-select" for="standings-league">League<select id="standings-league"></select></label></div><div class="table-scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Platform</th><th>Current league</th><th>Events</th><th>Points</th></tr></thead><tbody id="standings-rows"></tbody></table></div></div></section>
 <section id="conditions"><div class="section-head"><div><span class="kicker" id="condition-event-title">Qualifying event</span><h2>Course &amp; round conditions</h2><p id="condition-event-date">4–10 January 2027</p></div><label class="event-select" for="event-selector">Select event<select id="event-selector"><option value="0">Qualifying event</option></select></label></div><div id="condition-grid" class="condition-grid"></div></section>
 <section id="season"><div class="section-head"><div><h2>Season Nine schedule</h2><p>Ten weekly events, two rounds per event. Select an event to view its course conditions.</p></div></div><div class="schedule"><div class="schedule-row"><div><strong>Qualifying</strong></div><div>4–10 January 2027</div><div class="schedule-actions"><span class="tag">League placement</span><button class="week-link" type="button" data-week="0">Conditions →</button></div></div><div id="weeks"></div></div></section>
-<section id="rules"><div class="section-head"><div><h2>Rules &amp; registration</h2><p>Season Nine competition format.</p></div></div><div class="rules-grid"><article class="panel"><h3>How to join</h3><ol><li>Join Early1981's World of Golf Discord server.</li><li>Complete the registration form on Discord.</li><li>Join the PGA TOUR 2K25 Society: Early1981's World of Golf.</li><li>Complete the qualifying event. Players can also join mid-season based on their equivalent weekly event finish.</li></ol></article><article class="panel"><h3>Promotion &amp; relegation</h3><ul><li>Top two in each eligible sub-league move up each week.</li><li>Bottom two move down where a lower league exists.</li><li>No promotion or relegation during the Week 5 Major.</li><li>Three consecutive missed weeks result in removal from the league and forfeiture of points.</li></ul></article><article class="panel"><h3>Scoring &amp; champions</h3><ul><li>All players completing their rounds earn points.</li><li>Week 5 and Week 10 award double points.</li><li>At season end, the player with the most overall points becomes the Society League Champion.</li><li>The highest points scorer in each sub-league becomes its champion.</li></ul></article><article class="panel"><h3>Playing rules</h3><ul><li>Entry fee: 0 VC.</li><li>No chipping on the green inside 75 feet unless the player is obscured.</li><li>Qualifying ties are decided by the lowest first-round score.</li><li>Administrators' decision is final.</li></ul></article></div></section>
+<section id="rules"><div class="section-head"><div><h2>Rules &amp; registration</h2><p>Season Nine competition format.</p></div></div><div class="rules-grid"><article class="panel"><h3>How to join</h3><ol><li>Join <a href="https://discord.gg/EXBFMZg7M" target="_blank" rel="noopener noreferrer" style="color:var(--teal)">Early1981's World of Golf Discord server</a>.</li><li>Complete the registration form on Discord.</li><li>Join the PGA TOUR 2K25 Society: Early1981's World of Golf.</li><li>Complete the qualifying event. Players can also join mid-season based on their equivalent weekly event finish.</li></ol></article><article class="panel"><h3>Promotion &amp; relegation</h3><ul><li>Top two in each eligible sub-league move up each week.</li><li>Bottom two move down where a lower league exists.</li><li>No promotion or relegation during the Week 5 Major.</li><li>Three consecutive missed weeks result in removal from the league and forfeiture of points.</li></ul></article><article class="panel"><h3>Scoring &amp; champions</h3><ul><li>All players completing their rounds earn points.</li><li>Week 5 and Week 10 award double points.</li><li>At season end, the player with the most overall points becomes the Society League Champion.</li><li>The highest points scorer in each sub-league becomes its champion.</li></ul></article><article class="panel"><h3>Playing rules</h3><ul><li>Entry fee: 0 VC.</li><li>No chipping on the green inside 75 feet unless the player is obscured.</li><li>Qualifying ties are decided by the lowest first-round score.</li><li>Administrators' decision is final.</li></ul></article></div></section>
 <section id="announcements"><div class="section-head"><div><h2>Announcements</h2><p>Official tour updates.</p></div></div><div id="news-list"></div></section>
 </div></main><footer><div class="brand"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early's World Of Golf</strong><small>Independent PGA TOUR 2K25 community</small></span></div><a href="admin.html">Admin sign in</a><a href="#home">Back to top ↑</a></footer>
 <script>
@@ -133,13 +137,88 @@ const TOUR_WEEKS=(()=>{
  return {normalise,label,validate,dateRange};
 })();
 
+
+const TOUR_COMP=(()=>{
+ const leagueNames=window.TOUR_RULES.leagues.map(l=>l.name);
+ const key=p=>p.playerId||p.id||String(p.platform).toLowerCase()+"|"+String(p.name).trim().toLowerCase();
+ const complete=p=>Number.isSafeInteger(p.r1)&&Number.isSafeInteger(p.r2);
+ const total=p=>p.r1+p.r2;
+ const finished=w=>w?.resultsFinalised===true;
+ const roster=w=>Array.isArray(w?.results)?w.results:[];
+ function fresh(p,league){return {playerId:key(p),name:p.name,platform:p.platform,league,r1:null,r2:null,points:null,nextLeague:league,removed:false}}
+ function rank(rows){
+  const sorted=rows.filter(complete).sort((a,b)=>total(a)-total(b)||a.name.localeCompare(b.name));
+  let previous=null,position=0;
+  const ranked=sorted.map((p,i)=>{const t=total(p);if(t!==previous){position=i+1;previous=t}return {...p,rank:position,total:t}});
+  return [...ranked,...rows.filter(p=>!complete(p)).map(p=>({...p,rank:null,total:null}))];
+ }
+ function initialField(data,week){
+  if(week===1){
+   const q=window.TOUR_RULES.rankPlayers(data.players);
+   if(!data.finalised||q.boundaryTie||!q.completed)throw Error("Finalise qualifying results before opening Week 1.");
+   return q.rows.filter(p=>p.league).map(p=>fresh(p,p.league));
+  }
+  const prev=data.weeks[week-2];
+  if(!finished(prev))throw Error("Finalise Week "+(week-1)+" before opening this event.");
+  return roster(prev).filter(p=>!p.removed).map(p=>fresh(p,p.nextLeague||p.league));
+ }
+ function allowedMoves(week,league){
+  const i=leagueNames.indexOf(league);if(i<0)return [];
+  if(week===5)return [league];
+  return leagueNames.slice(Math.max(0,i-1),Math.min(leagueNames.length,i+2));
+ }
+ function noEntry(p){return p.r1===null&&p.r2===null}
+ function missed(data,week,player){
+  let count=0;
+  for(let w=week;w>=1;w--){
+   const p=roster(data.weeks[w-1]).find(r=>key(r)===key(player));
+   if(!p||!noEntry(p))break;
+   count++;
+  }
+  return count;
+ }
+ function validate(data){
+  for(let i=0;i<data.weeks.length;i++){
+   const w=data.weeks[i],rows=roster(w);
+   if(!rows.length&&finished(w))return "Week "+(i+1)+": cannot finalise an empty roster.";
+   if(new Set(rows.map(key)).size!==rows.length)return "Week "+(i+1)+": duplicate player.";
+   for(const p of rows){
+    if(!p.name.trim()||!leagueNames.includes(p.league)||!allowedMoves(i+1,p.league).includes(p.nextLeague))return "Week "+(i+1)+": invalid league or player.";
+    if([p.r1,p.r2].some(n=>n!==null&&!Number.isSafeInteger(n)))return "Week "+(i+1)+": scores must be whole numbers or blank.";
+    if(p.points!==null&&(!Number.isSafeInteger(p.points)||p.points<0))return "Week "+(i+1)+": points must be non-negative whole numbers or blank.";
+    if(!complete(p)&&p.points!==null)return "Week "+(i+1)+": only completed results can receive points.";
+    if(p.removed&&missed(data,i+1,p)<3)return "Week "+(i+1)+": removal requires three consecutive weeks with no entry.";
+    if(finished(w)&&complete(p)&&p.points===null)return "Week "+(i+1)+": enter awarded points for each completed player before finalising.";
+   }
+  }
+  return "";
+ }
+ function standings(data){
+  const map=new Map();
+  // Start from qualified players, including players who have not earned points yet.
+  if(data.finalised){const q=window.TOUR_RULES.rankPlayers(data.players);for(const p of q.rows.filter(p=>p.league))map.set(key(p),{playerId:key(p),name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false})}
+  for(const w of data.weeks||[]){
+   if(!finished(w))continue;
+   for(const p of roster(w)){
+    const k=key(p),r=map.get(k)||{playerId:k,name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false};
+    r.name=p.name;r.platform=p.platform;r.league=p.nextLeague||p.league;
+    if(complete(p)){r.events++;r.points+=p.points??0}
+    if(p.removed){r.removed=true;r.points=0}
+    map.set(k,r);
+   }
+  }
+  return [...map.values()].filter(p=>!p.removed).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+ }
+ return {leagueNames,key,rank,complete,initialField,allowedMoves,missed,validate,standings,finished,roster};
+})();
+
 </script>
 <script>
 const {leagues,rankPlayers,fmt}=window.TOUR_RULES;
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let ranked={rows:[],completed:0,boundaryTie:false},loaded=false,lastRevision=-1,loading=false;
-let currentEvent="0",currentData={conditions:[{},{}],weeks:[]};
+let currentEvent="0",currentData={players:[],finalised:false,conditions:[{},{}],weeks:[]};
 function renderQual(){
  const q=$("player-search").value.trim().toLowerCase();
  const rows=ranked.rows.filter(p=>p.name.toLowerCase().includes(q));
@@ -148,7 +227,10 @@ function renderQual(){
 $("player-search").addEventListener("input",renderQual);
 const fields=[["course","Course"],["weather","Weather"],["wind","Wind speed / direction"],["greenSpeed","Green speed"],["greenFirmness","Green firmness"],["fairwayFirmness","Fairway firmness"],["timeOfDay","Time of day"],["pinPosition","Pin position"],["notes","Other settings"]];
 function renderLeagueCards(final){
- $("league-grid").innerHTML=leagues.map(l=>{const members=final?ranked.rows.filter(p=>p.league===l.name):[];return `<article class="league-card" style="--league-color:${l.color}"><span class="rank-band">QUALIFYING POSITIONS ${l.band}</span><h3>${l.name}</h3>${final?members.length?`<ul>${members.map(p=>"<li>"+esc(p.name)+"</li>").join("")}</ul>`:"<p>No assigned players.</p>":"<p>Awaiting final qualification results.</p>"}</article>`}).join("");
+ const hasSeason=(currentData.weeks||[]).some(TOUR_COMP.finished);
+ const current=hasSeason?TOUR_COMP.standings(currentData):ranked.rows;
+ $("league-caption").textContent=hasSeason?"Current leagues after the latest finalised weekly event.":final?"Confirmed initial qualifying placements.":"Players will be assigned after the qualifying event.";
+ $("league-grid").innerHTML=leagues.map(l=>{const members=final||hasSeason?current.filter(p=>p.league===l.name):[];return `<article class="league-card" style="--league-color:${l.color}"><span class="rank-band">${hasSeason?"CURRENT MEMBERS: "+members.length:"QUALIFYING POSITIONS "+l.band}</span><h3>${l.name}</h3>${final||hasSeason?members.length?`<ul>${members.map(p=>"<li>"+esc(p.name)+"</li>").join("")}</ul>`:"<p>No assigned players.</p>":"<p>Awaiting final qualification results.</p>"}</article>`}).join("");
 }
 function renderConditions(conditions){$("condition-grid").innerHTML=[0,1].map(i=>`<article class="panel"><h3>Round ${i+1}</h3><dl>${fields.map(([k,label])=>`<div><dt>${label}</dt><dd>${esc(conditions[i]?.[k]||"To be confirmed")}</dd></div>`).join("")}</dl></article>`).join("")}
 function renderNews(news){$("news-list").innerHTML=[...news].sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<article class="news"><time datetime="${esc(n.date)}">${esc(n.date)}</time><h3>${esc(n.title)}</h3><p>${esc(n.message)}</p></article>`).join("")||'<p class="empty">No announcements yet.</p>'}
@@ -159,7 +241,7 @@ function render(data){
  $("qual-status").textContent=final?"Final results":data.players.length?"Provisional results":"Awaiting scores";
  $("league-col").textContent=final?"Assigned league":"Projected league";
  $("qual-note").textContent=ranked.boundaryTie?"An unresolved tie crosses a league boundary. Administrators must confirm placement before finalising.":final?"Qualifying placements confirmed. Players without two rounds have no placement.":"League placements are provisional until qualification is finalised.";
- currentData=data;renderQual();renderLeagueCards(final);renderSeason();renderNews(data.announcements.length?data.announcements:[TOUR_API.defaultAnnouncement]);
+ currentData=data;renderQual();renderLeagueCards(final);renderSeason();renderCompetition();renderNews(data.announcements.length?data.announcements:[TOUR_API.defaultAnnouncement]);
 }
 function renderSeason(){
  const weeks=TOUR_WEEKS.normalise(currentData.weeks);
@@ -167,7 +249,7 @@ function renderSeason(){
  $("event-selector").value=currentEvent;
  $("weeks").innerHTML=weeks.map(w=>{
   const courses=[...new Set(w.conditions.map(c=>String(c.course||"").trim()).filter(Boolean))].join(" / ");
-  return `<div class="schedule-row ${w.week===5||w.week===10?"major":""}"><div><strong>${esc(TOUR_WEEKS.label(w.week))}</strong>${w.name?`<div class="event-name">${esc(w.name)}</div>`:""}</div><div><span>${esc(TOUR_WEEKS.dateRange(w))}</span><div class="schedule-detail">${esc(courses||"Course TBC")}${w.week===5?" · No promotion / relegation":""}</div></div><div class="schedule-actions"><span class="tag">${w.week===5||w.week===10?"Double points":"Standard points"}</span><button type="button" class="week-link" data-week="${w.week}">Conditions →</button></div></div>`;
+  return `<div class="schedule-row ${w.week===5||w.week===10?"major":""}"><div><strong>${esc(TOUR_WEEKS.label(w.week))}</strong>${w.name?`<div class="event-name">${esc(w.name)}</div>`:""}</div><div><span>${esc(TOUR_WEEKS.dateRange(w))}</span><div class="schedule-detail">${esc(courses||"Course TBC")}${w.week===5?" · No promotion / relegation":""}</div></div><div class="schedule-actions"><span class="tag">${w.week===5||w.week===10?"Double points":"Standard points"}</span><button type="button" class="week-link" data-week="${w.week}">Conditions →</button><button type="button" class="week-link" data-results-week="${w.week}">Results →</button></div></div>`;
  }).join("");
  const selected=Number(currentEvent)===0?null:weeks.find(w=>w.week===Number(currentEvent));
  $("condition-event-title").textContent=selected?TOUR_WEEKS.label(selected.week)+(selected.name?" — "+selected.name:""):"Qualifying event";
@@ -189,7 +271,36 @@ async function loadCompetition(){
  }finally{loading=false;$("refresh-scores").disabled=false}
 }
 $("refresh-scores").addEventListener("click",loadCompetition);
-renderQual();renderLeagueCards(false);renderSeason();renderNews([TOUR_API.defaultAnnouncement]);
+let resultsWeek="1",resultLeague="Overall",standingsLeague="Overall";
+function setOptions(select,items,value){
+ select.replaceChildren(...items.map(([v,label])=>{const o=document.createElement("option");o.value=v;o.textContent=label;return o}));select.value=value;
+}
+function renderCompetition(){
+ const weeks=TOUR_WEEKS.normalise(currentData.weeks);
+ setOptions($("results-week"),weeks.map(w=>[String(w.week),TOUR_WEEKS.label(w.week)+(w.name?" — "+w.name:"")]),resultsWeek);
+ setOptions($("results-league"),["Overall",...TOUR_COMP.leagueNames].map(n=>[n,n]),resultLeague);
+ setOptions($("standings-league"),["Overall",...TOUR_COMP.leagueNames].map(n=>[n,n]),standingsLeague);
+ const w=weeks[Number(resultsWeek)-1],rows=TOUR_COMP.roster(w),final=TOUR_COMP.finished(w);
+ $("weekly-result-status").textContent=final?"Final results":rows.length?"Provisional results":"Awaiting event";
+ const filtered=resultLeague==="Overall"?rows:rows.filter(p=>p.league===resultLeague);
+ const rankedWeek=TOUR_COMP.rank(filtered);
+ $("weekly-result-rows").innerHTML=rankedWeek.map((p,i)=>{
+  const leagueRank=TOUR_COMP.rank(rows.filter(r=>r.league===p.league)).find(r=>TOUR_COMP.key(r)===TOUR_COMP.key(p))?.rank;
+  const movement=final?(p.removed?"Removed":p.nextLeague!==p.league?(TOUR_COMP.leagueNames.indexOf(p.nextLeague)<TOUR_COMP.leagueNames.indexOf(p.league)?"↑ ":"↓ ")+p.nextLeague:"—"):"Pending";
+  return `<tr><td>${p.rank??"—"}</td><td><strong>${esc(p.name)}</strong><div class="schedule-detail">${esc(p.platform)}</div></td><td>${esc(p.league)}<div class="schedule-detail">League pos: ${leagueRank??"—"}</div></td><td>${fmt(p.r1)}</td><td>${fmt(p.r2)}</td><td class="score">${fmt(p.total)}</td><td>${p.points??"—"}</td><td>${esc(movement)}</td></tr>`;
+ }).join("")||'<tr><td colspan="8" class="empty">No results published for this event or league yet.</td></tr>';
+ const standings=TOUR_COMP.standings({...currentData,weeks});
+ const shown=standings.filter(p=>standingsLeague==="Overall"||p.league===standingsLeague);
+ let last=null,pos=0;
+ $("standings-rows").innerHTML=shown.map((p,i)=>{if(p.points!==last){pos=i+1;last=p.points}return `<tr><td>${pos}</td><td><strong>${esc(p.name)}</strong></td><td>${esc(p.platform)}</td><td>${esc(p.league)}</td><td>${p.events}</td><td class="score">${p.points}</td></tr>`}).join("")||'<tr><td colspan="6" class="empty">Awaiting qualification or league results.</td></tr>';
+ $("standings-note").textContent=weeks.some(TOUR_COMP.finished)?"Points from finalised weekly events only. League filter shows players in each current league; totals are season-wide.":"Points will count after the first weekly event is finalised.";
+}
+$("results-week").addEventListener("change",e=>{resultsWeek=e.target.value;renderCompetition()});
+$("results-league").addEventListener("change",e=>{resultLeague=e.target.value;renderCompetition()});
+$("standings-league").addEventListener("change",e=>{standingsLeague=e.target.value;renderCompetition()});
+$("season").addEventListener("click",e=>{const b=e.target.closest("[data-results-week]");if(!b)return;resultsWeek=b.dataset.resultsWeek;renderCompetition();$("weekly-results").scrollIntoView({behavior:"smooth"})});
+
+renderQual();renderLeagueCards(false);renderSeason();renderCompetition();renderNews([TOUR_API.defaultAnnouncement]);
 loadCompetition();setInterval(()=>{if(!document.hidden)loadCompetition()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCompetition()});
 if(location.hash==="#leaderboards")document.getElementById("qualifying").scrollIntoView();
