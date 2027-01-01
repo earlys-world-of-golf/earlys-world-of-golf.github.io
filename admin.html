@@ -33,9 +33,12 @@ body{overflow-x:hidden}
 .backup-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.backup-tools label{max-width:100%;min-width:0}.backup-tools input{max-width:100%;width:100%}
 #backup-panel p{margin:8px 0 14px}.save-bar{margin-top:16px}.admin-scroll{max-width:100%;overflow-x:auto}
 @media(max-width:620px){.admin-wrap{padding:14px}.admin-wrap h1{font-size:27px}.admin-wrap .field-grid{grid-template-columns:1fr}.admin-filter label{max-width:100%;min-width:0;flex:1 1 100%}.admin-jumps a{flex:1 1 40%;text-align:center}.backup-tools .button{width:100%}.save-bar .actions{gap:6px}.save-bar .button{padding:8px;min-height:36px;font-size:12px}.save-bar{padding:10px}}
+
+.league-setup{margin:16px 0;padding:16px;background:#151515;border:1px solid var(--border);border-radius:6px}.league-setup h3{margin:0 0 6px}.league-setup-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.league-setup-grid input{width:100%;min-width:0!important}.league-setup-grid label{min-width:0}.league-setup .note{margin:8px 0 0}
+@media(max-width:710px){.league-setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><header class="site-header"><a class="brand" href="index.html"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early's World Of Golf</strong><small>Season Nine</small></span></a><a href="index.html">Return to website</a></header><main class="admin-wrap"><h1>Tour administration</h1>
 <section class="panel" id="login-panel"><h2>Administrator sign in</h2><p class="muted">Only approved tour administrators can make changes. Use your assigned username, or your existing email address. Your session stays signed in when refreshing this tab. Sign out on shared computers.</p><form class="login-form" id="login-form"><label>Username or email<input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="button" id="login-submit" type="submit">Sign in</button><p id="login-status" role="status"></p></form></section>
-<div id="editor" hidden><div class="session-bar"><span id="signed-in" class="muted"></span><div class="actions"><button id="manage-admins" class="button secondary" type="button" hidden>Manage administrators</button><button id="change-password" class="button secondary" type="button">Change password</button><button id="sign-out" class="button secondary" type="button">Sign out</button></div></div><p class="note" id="owner-check" role="status">Checking account access…</p><p class="notice">Changes are public after saving. Enter public gamertags and competition information only. Save before leaving this page.</p><nav class="admin-jumps" aria-label="Admin sections"><a href="#qualifying-editor">Qualifying players</a><a href="#qual-conditions-editor">Round conditions</a><a href="#weekly-events">Weekly events</a><a href="#news-editor">Announcements</a><a href="#backup-panel">Backup &amp; recovery</a></nav><fieldset class="editor-fields" id="editor-fields"><section class="panel" id="qualifying-editor"><h2>Qualifying players</h2><p class="note" id="qual-lock"></p><p class="muted">Enter scores relative to par (e.g. -4, 0, +2). Leave unfinished rounds blank.</p><div class="actions"><button type="button" class="button secondary" id="add-player">+ Add player</button><button type="button" class="button danger" id="clear-test-scores">Clear qualifying scores</button></div><div class="import-box"><h3>Bulk import registered players</h3><p class="muted">Download the registrations sheet as CSV and select it below. Only the <strong>Platform Username</strong> and <strong>Platform</strong> columns are imported. Existing scores and players will be retained.</p><label for="csv-file">Registration CSV file<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" id="csv-file"></label><div id="import-preview" role="status"></div><button type="button" class="button secondary" id="apply-import" disabled>Add new players to draft</button></div><div class="admin-filter"><label>Find player<input id="qual-admin-search" type="search" placeholder="Search gamertag"></label><label>Platform<select id="qual-admin-platform"><option value="">All platforms</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Not specified</option></select></label><span id="qual-admin-count" class="note" role="status"></span></div><div class="admin-scroll"><table><thead><tr><th>Player / gamertag</th><th>Platform</th><th>Round 1</th><th>Round 2</th><th>Remove</th></tr></thead><tbody id="players"></tbody></table></div><label class="check"><input type="checkbox" id="finalised"> Finalise qualifying results and assign leagues</label><p id="preview" class="note"></p></section><section class="panel" id="qual-conditions-editor"><h2>Qualifying round conditions</h2><div id="conditions"></div></section><section class="panel" id="weekly-events"><h2>Weekly tournaments &amp; course conditions</h2><p class="muted">Select any week to update its event name, dates and individual round settings. Switching weeks retains your unsaved edits; save to publish them all.</p><label for="week-picker">Select week<select id="week-picker"></select></label><div id="weekly-editor"></div><div class="admin-result-panel"><h3 id="weekly-result-heading">Weekly results</h3><p id="weekly-points-note" class="note"></p><p id="week-result-summary" class="note"></p><div class="actions"><button id="initialise-week" type="button" class="button secondary">Open event roster</button><button id="finalise-week" type="button" class="button">Finalise week</button><button id="reopen-week" type="button" class="button secondary">Reopen latest event</button></div><p class="note">Enter scores and final awarded points. Choose promotion or relegation manually; Week 5 has no league moves. Removal is available after three consecutive weeks with neither score entered.</p><div class="admin-filter"><label>Find player<input id="week-admin-search" type="search" placeholder="Search gamertag"></label><label>League<select id="week-admin-league"><option value="">All leagues</option></select></label><span id="week-admin-count" class="note" role="status"></span></div><div class="admin-scroll"><table class="weekly-score-table"><thead><tr><th>Player</th><th>Event league</th><th>R1</th><th>R2</th><th>Total</th><th>Awarded points</th><th>Next league</th><th>Remove</th></tr></thead><tbody id="weekly-results-body"></tbody></table></div><div class="midseason-fields" id="midseason-fields" hidden><h4>Add a mid-season entrant</h4><p class="note">Choose their starting league using the official equivalent finishing-position bands.</p><div class="field-grid"><label>Gamertag<input id="mid-name" maxlength="100"></label><label>Platform<select id="mid-platform"><option value="">Select platform</option><option>PC</option><option>PlayStation</option><option>Xbox</option></select></label><label>Assigned league<select id="mid-league"></select></label></div><div class="actions"><button type="button" class="button secondary" id="add-midseason">Add entrant to event</button></div></div></div></section><section class="panel" id="news-editor"><h2>Announcements</h2><div id="announcements"></div><button class="button secondary" id="add-news">+ Add announcement</button></section><section class="panel" id="backup-panel"><h2>Backup &amp; recovery</h2><p class="muted">Download the latest saved competition snapshot before publishing major changes or finalising an event. It contains public competition data only, never passwords or admin account details.</p><div class="backup-tools"><button class="button secondary" id="download-backup" type="button">Download saved backup (.json)</button></div><details id="restore-options"><summary class="button secondary" style="display:inline-flex;cursor:pointer;margin-top:12px">Restore from backup</summary><p class="note">Restoring loads a validated snapshot into your draft. It does not publish until you review it and click Save and publish changes. A current backup is downloaded first.</p><div class="backup-tools"><label for="restore-file">Choose a Season Nine backup<input id="restore-file" type="file" accept=".json,application/json"></label><button class="button danger" id="restore-backup" type="button">Load backup into draft</button></div></details><p id="backup-status" role="status"></p></section></fieldset><div class="save-bar"><div class="actions"><button class="button" id="save-scores" type="button">Save and publish changes</button><button class="button secondary" id="reload-data" type="button">Reload saved data</button><span class="muted" id="save-indicator"></span></div><p role="status" id="status"></p></div></div></main><dialog id="password-dialog" aria-labelledby="password-title"><h2 id="password-title">Change your password</h2><p class="muted">Use a unique password of at least 12 characters. Your password is sent only to Supabase Authentication.</p><form id="password-form" class="login-form"><label>Current password<input type="password" id="current-pass" autocomplete="current-password" required></label><label>New password<input type="password" id="new-pass" autocomplete="new-password" minlength="12" required></label><label>Confirm new password<input type="password" id="confirm-pass" autocomplete="new-password" minlength="12" required></label><div class="actions"><button type="submit" class="button" id="password-submit">Save new password</button><button type="button" class="button secondary" id="password-cancel">Cancel</button></div><p id="password-status" role="status"></p></form></dialog><dialog id="manage-dialog" aria-labelledby="manage-title"><h2 id="manage-title">Manage administrators</h2><p class="muted">Only the owner can create accounts, reset passwords or revoke access. Share temporary passwords privately; ask administrators to change them after signing in.</p><div id="manage-list"></div><form class="login-form" id="create-admin-form"><h3>Create administrator</h3><label>Username<input id="new-admin-name" required minlength="3" maxlength="32" autocomplete="off" autocapitalize="none"></label><label>Temporary password<input id="new-admin-password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><button class="button" type="submit">Create account</button></form><form class="login-form" id="reset-admin-form" hidden><h3 id="reset-admin-title">Reset password</h3><label>New temporary password<input id="reset-admin-password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><div class="actions"><button class="button" type="submit">Reset password</button><button class="button secondary" id="cancel-admin-reset" type="button">Cancel reset</button></div></form><p id="manage-status" role="status"></p><button class="button secondary" id="close-manage" type="button">Close</button></dialog><script>
+<div id="editor" hidden><div class="session-bar"><span id="signed-in" class="muted"></span><div class="actions"><button id="manage-admins" class="button secondary" type="button" hidden>Manage administrators</button><button id="change-password" class="button secondary" type="button">Change password</button><button id="sign-out" class="button secondary" type="button">Sign out</button></div></div><p class="note" id="owner-check" role="status">Checking account access…</p><p class="notice">Changes are public after saving. Enter public gamertags and competition information only. Save before leaving this page.</p><nav class="admin-jumps" aria-label="Admin sections"><a href="#qualifying-editor">Qualifying players</a><a href="#qual-conditions-editor">Round conditions</a><a href="#weekly-events">Weekly events</a><a href="#news-editor">Announcements</a><a href="#backup-panel">Backup &amp; recovery</a></nav><fieldset class="editor-fields" id="editor-fields"><section class="panel" id="qualifying-editor"><h2>Qualifying players</h2><p class="note" id="qual-lock"></p><p class="muted">Enter scores relative to par (e.g. -4, 0, +2). Leave unfinished rounds blank.</p><div class="league-setup"><h3>Qualifying league places</h3><p class="muted">Planned: 12 places in each of the top two leagues, 10 in each of the remaining five. Adjust the places after qualifying, before opening Week 1. Enter 0 to leave a league inactive. Finalise only after the official allocation is confirmed.</p><div class="league-setup-grid" id="league-size-editor"></div><p class="note" id="league-size-summary"></p></div><div class="actions"><button type="button" class="button secondary" id="add-player">+ Add player</button><button type="button" class="button danger" id="clear-test-scores">Clear qualifying scores</button></div><div class="import-box"><h3>Bulk import registered players</h3><p class="muted">Download the registrations sheet as CSV and select it below. Only the <strong>Platform Username</strong> and <strong>Platform</strong> columns are imported. Existing scores and players will be retained.</p><label for="csv-file">Registration CSV file<input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" id="csv-file"></label><div id="import-preview" role="status"></div><button type="button" class="button secondary" id="apply-import" disabled>Add new players to draft</button></div><div class="admin-filter"><label>Find player<input id="qual-admin-search" type="search" placeholder="Search gamertag"></label><label>Platform<select id="qual-admin-platform"><option value="">All platforms</option><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Not specified</option></select></label><span id="qual-admin-count" class="note" role="status"></span></div><div class="admin-scroll"><table><thead><tr><th>Player / gamertag</th><th>Platform</th><th>Round 1</th><th>Round 2</th><th>Remove</th></tr></thead><tbody id="players"></tbody></table></div><label class="check"><input type="checkbox" id="finalised"> Finalise qualifying results and assign leagues</label><p id="preview" class="note"></p></section><section class="panel" id="qual-conditions-editor"><h2>Qualifying round conditions</h2><div id="conditions"></div></section><section class="panel" id="weekly-events"><h2>Weekly tournaments &amp; course conditions</h2><p class="muted">Select any week to update its event name, dates and individual round settings. Switching weeks retains your unsaved edits; save to publish them all.</p><label for="week-picker">Select week<select id="week-picker"></select></label><div id="weekly-editor"></div><div class="admin-result-panel"><h3 id="weekly-result-heading">Weekly results</h3><p id="weekly-points-note" class="note"></p><p id="week-result-summary" class="note"></p><div class="actions"><button id="initialise-week" type="button" class="button secondary">Open event roster</button><button id="finalise-week" type="button" class="button">Finalise week</button><button id="reopen-week" type="button" class="button secondary">Reopen latest event</button></div><p class="note">Enter scores and final awarded points. Choose promotion or relegation manually; Week 5 has no league moves. Removal is available after three consecutive weeks with neither score entered.</p><div class="admin-filter"><label>Find player<input id="week-admin-search" type="search" placeholder="Search gamertag"></label><label>League<select id="week-admin-league"><option value="">All leagues</option></select></label><span id="week-admin-count" class="note" role="status"></span></div><div class="admin-scroll"><table class="weekly-score-table"><thead><tr><th>Player</th><th>Event league</th><th>R1</th><th>R2</th><th>Total</th><th>Awarded points</th><th>Next league</th><th>Remove</th></tr></thead><tbody id="weekly-results-body"></tbody></table></div><div class="midseason-fields" id="midseason-fields" hidden><h4>Add a mid-season entrant</h4><p class="note">Choose their starting league using the official equivalent finishing-position bands.</p><div class="field-grid"><label>Gamertag<input id="mid-name" maxlength="100"></label><label>Platform<select id="mid-platform"><option value="">Select platform</option><option>PC</option><option>PlayStation</option><option>Xbox</option></select></label><label>Assigned league<select id="mid-league"></select></label></div><div class="actions"><button type="button" class="button secondary" id="add-midseason">Add entrant to event</button></div></div></div></section><section class="panel" id="news-editor"><h2>Announcements</h2><div id="announcements"></div><button class="button secondary" id="add-news">+ Add announcement</button></section><section class="panel" id="backup-panel"><h2>Backup &amp; recovery</h2><p class="muted">Download the latest saved competition snapshot before publishing major changes or finalising an event. It contains public competition data only, never passwords or admin account details.</p><div class="backup-tools"><button class="button secondary" id="download-backup" type="button">Download saved backup (.json)</button></div><details id="restore-options"><summary class="button secondary" style="display:inline-flex;cursor:pointer;margin-top:12px">Restore from backup</summary><p class="note">Restoring loads a validated snapshot into your draft. It does not publish until you review it and click Save and publish changes. A current backup is downloaded first.</p><div class="backup-tools"><label for="restore-file">Choose a Season Nine backup<input id="restore-file" type="file" accept=".json,application/json"></label><button class="button danger" id="restore-backup" type="button">Load backup into draft</button></div></details><p id="backup-status" role="status"></p></section></fieldset><div class="save-bar"><div class="actions"><button class="button" id="save-scores" type="button">Save and publish changes</button><button class="button secondary" id="reload-data" type="button">Reload saved data</button><span class="muted" id="save-indicator"></span></div><p role="status" id="status"></p></div></div></main><dialog id="password-dialog" aria-labelledby="password-title"><h2 id="password-title">Change your password</h2><p class="muted">Use a unique password of at least 12 characters. Your password is sent only to Supabase Authentication.</p><form id="password-form" class="login-form"><label>Current password<input type="password" id="current-pass" autocomplete="current-password" required></label><label>New password<input type="password" id="new-pass" autocomplete="new-password" minlength="12" required></label><label>Confirm new password<input type="password" id="confirm-pass" autocomplete="new-password" minlength="12" required></label><div class="actions"><button type="submit" class="button" id="password-submit">Save new password</button><button type="button" class="button secondary" id="password-cancel">Cancel</button></div><p id="password-status" role="status"></p></form></dialog><dialog id="manage-dialog" aria-labelledby="manage-title"><h2 id="manage-title">Manage administrators</h2><p class="muted">Only the owner can create accounts, reset passwords or revoke access. Share temporary passwords privately; ask administrators to change them after signing in.</p><div id="manage-list"></div><form class="login-form" id="create-admin-form"><h3>Create administrator</h3><label>Username<input id="new-admin-name" required minlength="3" maxlength="32" autocomplete="off" autocapitalize="none"></label><label>Temporary password<input id="new-admin-password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><button class="button" type="submit">Create account</button></form><form class="login-form" id="reset-admin-form" hidden><h3 id="reset-admin-title">Reset password</h3><label>New temporary password<input id="reset-admin-password" type="password" required minlength="12" maxlength="72" autocomplete="new-password"></label><div class="actions"><button class="button" type="submit">Reset password</button><button class="button secondary" id="cancel-admin-reset" type="button">Cancel reset</button></div></form><p id="manage-status" role="status"></p><button class="button secondary" id="close-manage" type="button">Close</button></dialog><script>
 const TOUR_API=(()=>{
  const base='https://qweblaaktpeqmjjmtsep.supabase.co';
  const key='sb_publishable_csWdoIA6TMgvyuOJBGcv4A_XL_q1UfS';
@@ -77,17 +80,34 @@ const TOUR_API=(()=>{
 
 (function(root){
 const leagues=[
- {name:"Rising Stars League",band:"1–12",max:12,color:"#e8c45d"},
- {name:"Galaxy League",band:"13–24",max:24,color:"#83b5b0"},
- {name:"Padawan League",band:"25–34",max:34,color:"#aaa2e4"},
- {name:"Highland League",band:"35–44",max:44,color:"#78b88a"},
- {name:"Farmers League",band:"45–54",max:54,color:"#f16a32"},
- {name:"Anchors League",band:"55+",max:Infinity,color:"#ef8587"}
+ {name:"Legends League",size:12,color:"#f6ac4d"},
+ {name:"Rising Stars League",size:12,color:"#e8c45d"},
+ {name:"Galaxy League",size:10,color:"#83b5b0"},
+ {name:"Padawan League",size:10,color:"#aaa2e4"},
+ {name:"Highland League",size:10,color:"#78b88a"},
+ {name:"Farmers League",size:10,color:"#f16a32"},
+ {name:"Anchors League",size:10,color:"#ef8587"}
 ];
 const complete=p=>Number.isSafeInteger(p.r1)&&Number.isSafeInteger(p.r2);
 const score=p=>p.r1+p.r2;
-const leagueFor=rank=>leagues.find(l=>rank<=l.max);
-function rankPlayers(players){
+const defaultSizes=()=>leagues.map(l=>l.size);
+const validSizes=s=>Array.isArray(s)&&s.length===leagues.length&&s.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000)&&s.some(n=>n>0);
+function sizesFor(data){
+ if(validSizes(data?.leagueSizes))return [...data.leagueSizes];
+ // Preserve old confirmed assignments if this is an already-started six-league season.
+ if(data?.finalised||(data?.weeks||[]).some(w=>w?.results?.length||w?.resultsFinalised)){
+  const done=(data.players||[]).filter(complete).length;
+  return [0,12,12,10,10,10,Math.max(10,done-54)];
+ }
+ return defaultSizes();
+}
+function plan(sizes=defaultSizes()){
+ let last=0;
+ return leagues.map((l,i)=>{const count=sizes[i],first=last+1;last+=count;return {...l,count,max:last,band:count?(first===last?String(first):first+"–"+last):"Inactive"}});
+}
+function rankPlayers(players,sizes=defaultSizes()){
+ const slots=plan(sizes),leagueFor=rank=>slots.find(l=>l.count>0&&rank<=l.max);
+ const capacity=slots.at(-1).max;
  const done=players.filter(complete).sort((a,b)=>score(a)-score(b)||a.r1-b.r1||a.name.localeCompare(b.name));
  let rows=[];let boundaryTie=false;
  for(let i=0;i<done.length;){
@@ -95,13 +115,13 @@ function rankPlayers(players){
   while(j<done.length&&score(done[j])===score(done[i])&&done[j].r1===done[i].r1)j++;
   const league=leagueFor(i+1),ambiguous=league!==leagueFor(j);
   boundaryTie ||= ambiguous;
-  for(let k=i;k<j;k++)rows.push({...done[k],rank:i+1,total:score(done[k]),league:ambiguous?null:league.name,tied:j-i>1,ambiguous});
+  for(let k=i;k<j;k++)rows.push({...done[k],rank:i+1,total:score(done[k]),league:ambiguous?null:league?.name??null,tied:j-i>1,ambiguous,overflow:k>=capacity});
   i=j;
  }
- return {rows:[...rows,...players.filter(p=>!complete(p)).map(p=>({...p,rank:null,total:null,league:null}))],boundaryTie,completed:done.length};
+ return {rows:[...rows,...players.filter(p=>!complete(p)).map(p=>({...p,rank:null,total:null,league:null}))],boundaryTie,completed:done.length,capacity,overflow:Math.max(0,done.length-capacity)};
 }
 const fmt=n=>Number.isInteger(n)?(n===0?"E":n>0?"+"+n:String(n)):"—";
-const api={leagues,rankPlayers,fmt,complete};
+const api={leagues,rankPlayers,fmt,complete,defaultSizes,validSizes,sizesFor,plan};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.TOUR_RULES=api;
 })(globalThis);
 
@@ -209,18 +229,19 @@ const TOUR_COMP=(()=>{
  }
  function initialField(data,week){
   if(week===1){
-   const q=window.TOUR_RULES.rankPlayers(data.players);
-   if(!data.finalised||q.boundaryTie||!q.completed)throw Error("Finalise qualifying results before opening Week 1.");
+   const q=window.TOUR_RULES.rankPlayers(data.players,window.TOUR_RULES.sizesFor(data));
+   if(!data.finalised||q.boundaryTie||q.overflow||!q.completed)throw Error("Finalise qualifying results before opening Week 1.");
    return q.rows.filter(p=>p.league).map(p=>fresh(p,p.league));
   }
   const prev=data.weeks[week-2];
   if(!finished(prev))throw Error("Finalise Week "+(week-1)+" before opening this event.");
   return roster(prev).filter(p=>!p.removed).map(p=>fresh(p,p.nextLeague||p.league));
  }
- function allowedMoves(week,league){
-  const i=leagueNames.indexOf(league);if(i<0)return [];
+ function allowedMoves(week,league,sizes=window.TOUR_RULES.defaultSizes()){
+  const active=window.TOUR_RULES.plan(sizes).filter(l=>l.count>0).map(l=>l.name);
+  const i=active.indexOf(league);if(i<0)return [];
   if(week===5)return [league];
-  return leagueNames.slice(Math.max(0,i-1),Math.min(leagueNames.length,i+2));
+  return active.slice(Math.max(0,i-1),Math.min(active.length,i+2));
  }
  function noEntry(p){return p.r1===null&&p.r2===null}
  function missed(data,week,player){
@@ -238,7 +259,7 @@ const TOUR_COMP=(()=>{
    if(!rows.length&&finished(w))return "Week "+(i+1)+": cannot finalise an empty roster.";
    if(new Set(rows.map(key)).size!==rows.length)return "Week "+(i+1)+": duplicate player.";
    for(const p of rows){
-    if(!p.name.trim()||!leagueNames.includes(p.league)||!allowedMoves(i+1,p.league).includes(p.nextLeague))return "Week "+(i+1)+": invalid league or player.";
+    if(!p.name.trim()||!leagueNames.includes(p.league)||!allowedMoves(i+1,p.league,window.TOUR_RULES.sizesFor(data)).includes(p.nextLeague))return "Week "+(i+1)+": invalid league or player.";
     if([p.r1,p.r2].some(n=>n!==null&&!Number.isSafeInteger(n)))return "Week "+(i+1)+": scores must be whole numbers or blank.";
     if(p.points!==null&&(!Number.isSafeInteger(p.points)||p.points<0))return "Week "+(i+1)+": points must be non-negative whole numbers or blank.";
     if(!complete(p)&&p.points!==null)return "Week "+(i+1)+": only completed results can receive points.";
@@ -251,14 +272,14 @@ const TOUR_COMP=(()=>{
  function standings(data){
   const map=new Map();
   // Start from qualified players, including players who have not earned points yet.
-  if(data.finalised){const q=window.TOUR_RULES.rankPlayers(data.players);for(const p of q.rows.filter(p=>p.league))map.set(key(p),{playerId:key(p),name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false})}
+  if(data.finalised){const q=window.TOUR_RULES.rankPlayers(data.players,window.TOUR_RULES.sizesFor(data));for(const p of q.rows.filter(p=>p.league))map.set(key(p),{playerId:key(p),name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false,leaguePoints:{},leagueEvents:{}})}
   for(const w of data.weeks||[]){
    if(!finished(w))continue;
    for(const p of roster(w)){
-    const k=key(p),r=map.get(k)||{playerId:k,name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false};
+    const k=key(p),r=map.get(k)||{playerId:k,name:p.name,platform:p.platform,league:p.league,points:0,events:0,removed:false,leaguePoints:{},leagueEvents:{}};
     r.name=p.name;r.platform=p.platform;r.league=p.nextLeague||p.league;
-    if(complete(p)){r.events++;r.points+=p.points??0}
-    if(p.removed){r.removed=true;r.points=0}
+    if(complete(p)){r.events++;r.points+=p.points??0;r.leaguePoints[p.league]=(r.leaguePoints[p.league]??0)+(p.points??0);r.leagueEvents[p.league]=(r.leagueEvents[p.league]??0)+1}
+    if(p.removed){r.removed=true;r.points=0;r.leaguePoints={};r.leagueEvents={}}
     map.set(k,r);
    }
   }
@@ -279,9 +300,33 @@ function status(id,text,isError=false){$(id).textContent=text;$(id).className=is
 function change(){dirty=true;$("save-indicator").textContent="Unsaved changes"}
 function setBusy(value){busy=value;$("login-submit").disabled=value;$("editor-fields").disabled=value;$("save-scores").disabled=value;$("reload-data").disabled=value;$("sign-out").disabled=value}
 function field(label,value,update,type="text"){const input=el("input",{type,value:value??""});input.addEventListener("input",()=>{update(input.value);change()});return el("label",{},[label,input]);}
+function renderLeagueSetup(){
+ const sizes=window.TOUR_RULES.sizesFor(data);
+ $("league-size-editor").replaceChildren(...window.TOUR_RULES.leagues.map((l,i)=>{
+  const input=el("input",{type:"number",min:"0",max:"1000",step:"1",value:sizes[i],required:true});
+  input.addEventListener("change",()=>{
+   const n=Number(input.value);
+   if(input.value===""||!Number.isSafeInteger(n)||n<0||n>1000){input.value=String(data.leagueSizes[i]);status("status","Enter a whole number of places from 0 to 1000.",true);return}
+   const next=[...data.leagueSizes];next[i]=n;
+   if(!window.TOUR_RULES.validSizes(next)){input.value=String(data.leagueSizes[i]);status("status","At least one league must have places.",true);return}
+   if(next[i]===data.leagueSizes[i])return;
+   if(data.finalised||$("finalised").checked){data.finalised=false;$("finalised").checked=false;status("status","League allocations changed. Confirm and finalise qualification again.")}
+   data.leagueSizes=next;change();updatePreview();renderMidLeagues();
+  });
+  return el("label",{},[l.name,input]);
+ }));
+ renderMidLeagues();
+}
+function renderMidLeagues(){
+ const prior=$("mid-league").value;
+ $("mid-league").replaceChildren(el("option",{value:"",textContent:"Select league"}),...window.TOUR_RULES.plan(window.TOUR_RULES.sizesFor(data)).filter(l=>l.count>0).map(l=>el("option",{value:l.name,textContent:l.name})));
+ if([...$("mid-league").options].some(o=>o.value===prior))$("mid-league").value=prior;
+}
 function updatePreview(){
- const ranked=rankPlayers(data.players);
- $("preview").textContent=ranked.completed+" completed / "+data.players.length+" entered"+(ranked.boundaryTie?" — unresolved tie across league boundary. Finalisation blocked.":"");
+ const ranked=rankPlayers(data.players,window.TOUR_RULES.sizesFor(data));
+ $("preview").textContent=ranked.completed+" completed / "+data.players.length+" entered"+(ranked.boundaryTie?" — unresolved tie across league boundary. Finalisation blocked.":"")+(ranked.overflow?" — "+ranked.overflow+" completed players exceed capacity. Adjust league places.":"");
+ const slots=window.TOUR_RULES.plan(window.TOUR_RULES.sizesFor(data));
+ $("league-size-summary").textContent=slots.filter(l=>l.count>0).length+" active leagues · "+ranked.capacity+" planned places · "+ranked.completed+" completed"+(ranked.overflow?" · insufficient capacity":"");
 }
 function filterQualAdmin(){
  if(!data)return;
@@ -371,9 +416,9 @@ function renderNews(){
  }));
 }
 function applyRow(row){
- revision=row.revision;data=JSON.parse(JSON.stringify(row.payload));data.weeks=TOUR_WEEKS.normalise(data.weeks);
+ revision=row.revision;data=JSON.parse(JSON.stringify(row.payload));data.weeks=TOUR_WEEKS.normalise(data.weeks);data.leagueSizes=window.TOUR_RULES.sizesFor(data);
  if(revision===0&&!data.announcements.length)data.announcements.push({...TOUR_API.defaultAnnouncement});
- $("finalised").checked=data.finalised;renderPlayers();renderConditions();renderWeek();renderNews();clearImport();renderWeeklyResults();dirty=false;
+ $("finalised").checked=data.finalised;renderLeagueSetup();renderPlayers();renderConditions();renderWeek();renderNews();clearImport();renderWeeklyResults();dirty=false;
  $("save-indicator").textContent="Loaded revision "+revision;
 }
 const SESSION_KEY="ewog.admin.session.v1";
@@ -460,8 +505,8 @@ $("save-scores").addEventListener("click",async()=>{
  if(new Set(data.players.map(p=>p.name.toLowerCase()+"|"+p.platform)).size!==data.players.length)return status("status","Duplicate player and platform. Remove the duplicate.",true);
  if(data.announcements.some(n=>!n.title.trim()||!n.message.trim()||!n.date))return status("status","Complete every announcement.",true);
  const scheduleError=TOUR_WEEKS.validate(data.weeks);if(scheduleError)return status("status",scheduleError,true);const resultsError=TOUR_COMP.validate(data);if(resultsError)return status("status",resultsError,true);
- data.finalised=$("finalised").checked;const ranked=rankPlayers(data.players);
- if(data.finalised&&(!ranked.completed||ranked.boundaryTie))return status("status","Cannot finalise without completed results or while a league boundary tie is unresolved.",true);
+ data.finalised=$("finalised").checked;const ranked=rankPlayers(data.players,window.TOUR_RULES.sizesFor(data));
+ if(data.finalised&&(!ranked.completed||ranked.boundaryTie||ranked.overflow))return status("status","Cannot finalise without completed results, enough league places and a resolved league-boundary tie.",true);
  setBusy(true);status("status","Saving…");
  try{
   const access=await token();
@@ -498,7 +543,7 @@ function resultField(row,week){
   return x;
  });
  const move=el("select",{disabled:TOUR_COMP.finished(week)||week.week===5});
- for(const l of TOUR_COMP.allowedMoves(week.week,row.league))move.append(el("option",{value:l,textContent:l===row.league?"Stay in league":(TOUR_COMP.leagueNames.indexOf(l)<TOUR_COMP.leagueNames.indexOf(row.league)?"↑ ":"↓ ")+l}));
+ for(const l of TOUR_COMP.allowedMoves(week.week,row.league,window.TOUR_RULES.sizesFor(data)))move.append(el("option",{value:l,textContent:l===row.league?"Stay in league":(TOUR_COMP.leagueNames.indexOf(l)<TOUR_COMP.leagueNames.indexOf(row.league)?"↑ ":"↓ ")+l}));
  move.value=row.nextLeague||row.league;move.addEventListener("change",()=>{row.nextLeague=move.value;change()});
  const removed=el("input",{type:"checkbox",checked:!!row.removed,disabled:TOUR_COMP.finished(week)||TOUR_COMP.missed(data,week.week,row)<3});
  removed.setAttribute("aria-label","Remove "+row.name+" after three missed weeks");
@@ -537,9 +582,9 @@ $("initialise-week").addEventListener("click",()=>{
 $("add-midseason").addEventListener("click",()=>{
  const w=data.weeks[editWeek-1];if(TOUR_COMP.finished(w)||!TOUR_COMP.roster(w).length)return;
  const name=$("mid-name").value.trim(),platform=$("mid-platform").value,league=$("mid-league").value;
- if(!name||!platform||!league)return status("status","Enter the new player's gamertag, platform and assigned league.",true);
+ if(!name||!platform||!window.TOUR_RULES.plan(window.TOUR_RULES.sizesFor(data)).some(l=>l.count>0&&l.name===league))return status("status","Enter the new player's gamertag, platform and active assigned league.",true);
  const playerId=TOUR_COMP.key({name,platform});
- if(data.weeks.some(x=>TOUR_COMP.roster(x).some(p=>TOUR_COMP.key(p)===playerId))||window.TOUR_RULES.rankPlayers(data.players).rows.some(p=>p.league&&TOUR_COMP.key(p)===playerId))return status("status","That player already belongs to this season. No duplicate added.",true);
+ if(data.weeks.some(x=>TOUR_COMP.roster(x).some(p=>TOUR_COMP.key(p)===playerId))||window.TOUR_RULES.rankPlayers(data.players,window.TOUR_RULES.sizesFor(data)).rows.some(p=>p.league&&TOUR_COMP.key(p)===playerId))return status("status","That player already belongs to this season. No duplicate added.",true);
  w.results.push({playerId,name,platform,league,r1:null,r2:null,points:null,nextLeague:league,removed:false});$("mid-name").value="";change();renderWeeklyResults();
 });
 $("finalise-week").addEventListener("click",()=>{
@@ -647,7 +692,7 @@ $("password-form").addEventListener("submit",async e=>{
 const BACKUP_FORMAT="ewog-season-nine-backup-v1";
 function downloadBackup(row){
  const now=new Date().toISOString();
- const snapshot={format:BACKUP_FORMAT,season:9,exportedAt:now,revision:row.revision,payload:{...row.payload,weeks:TOUR_WEEKS.normalise(row.payload.weeks)}};
+ const snapshot={format:BACKUP_FORMAT,season:9,exportedAt:now,revision:row.revision,payload:{...row.payload,weeks:TOUR_WEEKS.normalise(row.payload.weeks),leagueSizes:window.TOUR_RULES.sizesFor(row.payload)}};
  const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json"});
  const url=URL.createObjectURL(blob),a=el("a",{href:url,download:"ewog-season-9-revision-"+row.revision+"-"+now.slice(0,10)+".json"});
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -662,10 +707,10 @@ function validateBackup(b){
  if(new Set(p.players.map(x=>TOUR_COMP.key(x))).size!==p.players.length)throw Error("Backup contains duplicate qualifying players.");
  if(p.announcements.some(x=>!x||!text(x.title)||!x.title.trim()||!text(x.date)||!x.date||!text(x.message)||!x.message.trim()))throw Error("Invalid announcement in backup.");
  if(p.weeks.length!==10||new Set(p.weeks.map(x=>x?.week)).size!==10||p.weeks.some(w=>!w||!Number.isInteger(w.week)||w.week<1||w.week>10||!text(w.name)||!text(w.startDate)||!text(w.endDate)||!validConditions(w.conditions)||(w.resultsFinalised!==undefined&&typeof w.resultsFinalised!=="boolean")||(w.results!==undefined&&(!Array.isArray(w.results)||w.results.some(r=>!r||!text(r.name)||!text(r.platform)||!text(r.league)||!text(r.nextLeague)||!number(r.r1)||!number(r.r2)||!number(r.points)||typeof r.removed!=="boolean"||typeof r.playerId!=="string")))))throw Error("Invalid weekly events in backup.");
- const restored=JSON.parse(JSON.stringify(p));restored.weeks=TOUR_WEEKS.normalise(restored.weeks);
+ const restored=JSON.parse(JSON.stringify(p));restored.weeks=TOUR_WEEKS.normalise(restored.weeks);if(restored.leagueSizes!==undefined&&!window.TOUR_RULES.validSizes(restored.leagueSizes))throw Error("Invalid league allocations in backup.");restored.leagueSizes=window.TOUR_RULES.sizesFor(restored);
  const problem=TOUR_WEEKS.validate(restored.weeks)||TOUR_COMP.validate(restored);
- const ranked=rankPlayers(restored.players);if(problem)throw Error(problem);
- if(restored.finalised&&(!ranked.completed||ranked.boundaryTie))throw Error("The backup contains unconfirmed qualifying placements.");
+ const ranked=rankPlayers(restored.players,window.TOUR_RULES.sizesFor(restored));if(problem)throw Error(problem);
+ if(restored.finalised&&(!ranked.completed||ranked.boundaryTie||ranked.overflow))throw Error("The backup contains unconfirmed qualifying placements.");
  return restored;
 }
 $("download-backup").addEventListener("click",async()=>{
