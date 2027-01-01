@@ -1,18 +1,18 @@
-# Early's World Of Golf — branded Netlify update
+# Early's World Of Golf — Season Nine qualifying release
 
-This version retains the existing static golf tour website, with the supplied EARLY1981 logo and a retro dark palette.
+## Deploy
+Extract this ZIP and upload all contents (including assets) into the root of your existing earlys-world-of-golf.github.io repository. Commit changes. Do not create another repository. The site's GitHub Pages URL stays the same.
 
-## Update your existing Netlify site
-1. Extract this ZIP into a new folder.
-2. Make sure the folder you intend to deploy contains index.html, styles.css, app.js and the assets folder directly inside it.
-3. Sign in to Netlify and open your existing Early's World Of Golf site.
-4. Open its Deploys section and use the manual drag-and-drop deployment area to upload the extracted folder. Do not create a new site.
-5. Keep the site's current access settings unchanged; do not choose Make public.
-6. Open your existing site address and refresh the page to check the logo and colours.
+## Enter real qualifying scores
+1. Open the hosted admin.html page using the Score file editor link in the footer.
+2. Add player gamertags, platforms and both round scores relative to par. Blank = unplayed. Scores sort by total, then lowest round 1.
+3. Enter confirmed round conditions and announcements. Leave unknown settings blank.
+4. Leave Finalise unchecked until the qualifying event is complete.
+5. Download data.js, upload it into the root of the same GitHub repository, and commit. Only people with GitHub write access can publish. Refresh the site after deployment. For the next editing session, reopen the hosted editor to load the latest published data. Avoid concurrent edits.
+6. If a tie remains after total and Round 1 and spans a league boundary, do not finalise until admins resolve it. The editor blocks finalisation rather than guessing. Ties within a league share a position.
 
-No build command, dependency installation or paid service is needed for these static files. Keep the previous ZIP as a rollback copy.
+Six confirmed qualifying bands: 1–12 Rising Stars, 13–24 Galaxy, 25–34 Padawan, 35–44 Highland, 45–54 Farmers, 55+ Anchors. Incomplete rounds never receive a placement. Mid-season scoring and promotions will be implemented once official points and tie-handling rules are confirmed.
 
-## Prototype limitations
-The existing leaderboard and event content are sample data. The demo admin stores changes only in the current browser (localStorage); it is not secure authentication or a shared database. The existing Discord button is a placeholder until an invite is supplied. Round conditions are illustrative and are not editable in the demo admin. External golf photos/fonts are retained from the original design and depend on network access.
+Only public gamertags and public event information should be entered. The editor is public, but does not have write access, a password, database or ability to publish. GitHub repository permissions control publication. No shared admin login has been built. No paid services are needed.
 
-Before sharing the site, replace sample records, connect a central database with restricted admin permissions, and confirm site access settings. No access settings are changed by this ZIP.
+The Discord invite was not provided; registration instructions are present but no invite is invented. The qualifying course and conditions, season event dates/courses and points schedule are awaiting confirmation. No fictional competitors or results.
