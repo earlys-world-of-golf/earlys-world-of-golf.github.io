@@ -163,6 +163,57 @@ button.collectible-card:focus-visible{outline:3px solid var(--teal);outline-offs
 @media(max-width:640px){.card-filters{grid-template-columns:1fr 1fr}.card-filters label:first-child{grid-column:1/-1}#directory-rows{grid-template-columns:1fr;gap:18px}.collectible-card{max-width:355px}.card-photo{height:239px}.profile-card-layout{grid-template-columns:1fr;gap:15px}.profile-card-layout .profile-metrics{grid-template-columns:1fr}.card-stat strong{font-size:26px}}
 @media(prefers-reduced-motion:reduce){button.collectible-card{transition:none}}
 
+/* Achievements, confirmed performance graphs, and weekly tour recaps. */
+.insights-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+.insights-head h3{margin:0}.insights-head .tag{font-size:12px}
+.achievement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.achievement{min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:7px;background:#171717}
+.achievement.earned{border-color:#947545;background:radial-gradient(ellipse at left,#43351b,#1b1a17 62%)}
+.achievement-icon{display:grid;place-items:center;width:42px;height:42px;clip-path:polygon(50% 0,90% 19%,94% 66%,50% 100%,6% 66%,10% 19%);background:linear-gradient(145deg,#645b4d,#35322d);color:#c2b9a7;font:bold 24px Georgia,serif}
+.achievement.earned .achievement-icon{background:linear-gradient(135deg,#f9e5a1,#bf8730 60%,#785422);color:#211808;text-shadow:0 1px #fff5}
+.achievement strong{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.achievement small{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:4px}
+.achievement-state{font-size:10px!important;text-transform:uppercase;font-weight:700;letter-spacing:.45px}
+.achievement.earned .achievement-state{color:var(--gold)}
+.profile-graph-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.graph-panel{margin:0;min-width:0;border:1px solid var(--border);border-radius:8px;background:#161616;padding:15px}
+.graph-panel h4{margin:0;font-size:16px}.graph-panel .note{margin:3px 0 10px}
+.graph-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.graph-scroll svg{width:100%;height:auto;min-width:470px;display:block;font-family:Arial,Helvetica,sans-serif}
+.graph-axis-label{font-size:12px;fill:#b9b5ad}.graph-gridline{stroke:#3a3731;stroke-width:1}.graph-data-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.graph-dot{stroke:#161616;stroke-width:1.5}
+.graph-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:5px;color:var(--muted);font-size:12px}
+.graph-legend span{display:inline-flex;align-items:center;gap:6px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:100%;background:var(--series)}
+.graph-empty{padding:14px 0;color:var(--muted);font-size:13px}
+.graph-table-details{margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:5px}
+.graph-table-details summary{color:var(--teal);cursor:pointer;font-weight:700;font-size:13px}
+.graph-table-details .table-scroll{margin-top:10px}
+.graph-table-details table{min-width:570px}
+.recap-toolbar{display:flex;align-items:flex-end;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:14px 0}
+.recap-toolbar label{min-width:0;flex:1 1 220px;max-width:420px}
+.recap-toolbar .button{min-height:42px}
+.recap-hero{border:1px solid #64502c;border-top:3px solid var(--gold);border-radius:9px;background:radial-gradient(ellipse at 10% 0,#41301b,#191916 62%);padding:22px;margin:10px 0 14px}
+.recap-hero h3{font-size:clamp(22px,3vw,31px);line-height:1.2;margin:5px 0 8px;overflow-wrap:anywhere}
+.recap-winners{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--gold);font-size:clamp(20px,3vw,29px);font-weight:700;margin-top:12px}
+.recap-winners .player-link{color:var(--gold);font-size:inherit;overflow-wrap:anywhere}
+.recap-meta{color:var(--muted);font-size:13px;margin:5px 0}
+.recap-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.recap-stats>div{border:1px solid var(--border);background:var(--card);padding:13px;border-radius:6px;min-width:0}
+.recap-stats small{display:block;color:var(--muted);font-size:11px;letter-spacing:.5px}
+.recap-stats strong{display:block;font-size:24px;color:var(--gold);line-height:1.3;margin-top:3px}
+.recap-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.recap-panel{min-width:0;border:1px solid var(--border);background:var(--card);padding:16px;border-radius:7px}
+.recap-panel h4{font-size:17px;margin:0 0 10px}
+.recap-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);padding:9px 0;overflow-wrap:anywhere}
+.recap-item:last-child{border-bottom:0}
+.recap-item strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.recap-names{display:flex;gap:5px 10px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.recap-group{margin:12px 0 6px;font-size:13px}
+.recap-copy-text{width:100%;min-height:180px;margin-top:12px;resize:vertical}
+.recap-footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:800px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.achievement-grid,.recap-columns{grid-template-columns:1fr}.recap-stats{gap:6px}.recap-stats>div{padding:10px 7px}.recap-stats strong{font-size:20px}.recap-stats small{font-size:10px}.recap-hero,.recap-panel,.graph-panel{padding:12px}.recap-toolbar .button{width:100%}.graph-scroll svg{min-width:470px}.achievement{padding:10px}}
+
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="#home"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early1981's World of Golf</strong><small>PGA TOUR 2K25 · Season Nine</small></span></a><button id="menu" class="mobile-menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#home">Home</a><a href="#qualifying">Qualifying</a><a href="#weekly-results">Weekly results</a><a href="#leagues">Leagues</a><a href="#players">Player cards</a><a href="#tour-records">Tour records</a><a href="#conditions">Conditions</a><a href="#season">Season hub</a><a href="#rules">Rules</a><a href="#announcements">News</a><a class="discord-join" href="https://discord.gg/EXBFMZg7M" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></nav></header>
@@ -174,17 +225,17 @@ button.collectible-card:focus-visible{outline:3px solid var(--teal);outline-offs
 <a class="home-link" href="#qualifying"><span><strong>Qualifying</strong><small>Two-round scores and initial league placement.</small></span><span aria-hidden="true">→</span></a>
 <a class="home-link" href="#weekly-results"><span><strong>Weekly results</strong><small>Event leaderboards and awarded points.</small></span><span aria-hidden="true">→</span></a>
 <a class="home-link" href="#leagues"><span><strong>Leagues</strong><small>Current members and season standings.</small></span><span aria-hidden="true">→</span></a>
-<a class="home-link" href="#players"><span><strong>Player cards</strong><small>Explore player cards and season statistics.</small></span><span aria-hidden="true">→</span></a>
+<a class="home-link" href="#players"><span><strong>Player cards</strong><small>Player cards, achievements and performance.</small></span><span aria-hidden="true">→</span></a>
 <a class="home-link" href="#conditions"><span><strong>Course conditions</strong><small>Round-by-round tournament settings.</small></span><span aria-hidden="true">→</span></a>
 <a class="home-link" href="#season"><span><strong>Season hub</strong><small>The ten-week schedule and event dates.</small></span><span aria-hidden="true">→</span></a>
-<a class="home-link" href="#tour-records"><span><strong>Tour records</strong><small>Movements, Hall of Fame, stats and archive.</small></span><span aria-hidden="true">→</span></a>
+<a class="home-link" href="#tour-records"><span><strong>Tour records</strong><small>Weekly recaps, movements, stats and archive.</small></span><span aria-hidden="true">→</span></a>
 <a class="home-link" href="#rules"><span><strong>Rules &amp; registration</strong><small>Competition format and how to join.</small></span><span aria-hidden="true">→</span></a>
-</div><div class="home-bottom"><article class="panel"><h3>Latest announcement</h3><strong class="home-season-label" id="home-news-title">Season Nine qualifying event</strong><p id="home-news-text">Qualification runs from 4–10 January 2027.</p><a href="#announcements">All announcements →</a></article><article class="panel"><h3>Competition overview</h3><p id="home-player-count">Loading registered players…</p><p id="home-qual-count"></p><div id="home-event-title">The qualifying event</div><p id="home-event-detail">4–10 January 2027 · Two rounds · All platforms</p><div class="event-countdown" id="home-countdown" role="status"><small>Awaiting event dates…</small></div><a id="home-event-link" href="#qualifying">View qualifying leaderboard →</a></article></div><p class="home-status-line" id="home-live-status" role="status">Connecting to competition database…</p></section><a id="page-back" class="page-back" href="#home" hidden>← Back to home</a>
+</div><div class="home-bottom"><article class="panel"><h3>Latest announcement</h3><strong class="home-season-label" id="home-news-title">Season Nine qualifying event</strong><p id="home-news-text">Qualification runs from 4–10 January 2027.</p><a href="#announcements">All announcements →</a></article><article class="panel"><h3>Competition overview</h3><p id="home-player-count">Loading registered players…</p><p id="home-qual-count"></p><div id="home-event-title">The qualifying event</div><p id="home-event-detail">4–10 January 2027 · Two rounds · All platforms</p><div class="event-countdown" id="home-countdown" role="status"><small>Awaiting event dates…</small></div><a id="home-event-link" href="#qualifying">View qualifying leaderboard →</a><p><a href="#weekly-recap">Latest tour recap →</a></p></article></div><p class="home-status-line" id="home-live-status" role="status">Connecting to competition database…</p></section><a id="page-back" class="page-back" href="#home" hidden>← Back to home</a>
 <section id="qualifying" class="view-page" hidden><div class="section-head"><div><span class="kicker">4–10 JANUARY 2027</span><h2>Qualifying leaderboard</h2><p>Lowest combined score wins. Ties are decided by the lowest first-round score.</p></div><span id="qual-status" class="tag">Connecting…</span></div>
 <div class="live-tools"><small id="live-status" role="status">Connecting to competition database…</small><button class="button secondary" id="refresh-scores">Refresh scores</button></div><div class="toolbar"><label class="sr-only" for="player-search">Find a player</label><input id="player-search" type="search" placeholder="Find a player…"><span id="qual-count" class="muted"></span></div><div class="table-scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Platform</th><th>R1</th><th>R2</th><th>Total</th><th id="league-col">Projected league</th></tr></thead><tbody id="qual-rows"></tbody></table></div><p class="note" id="qual-note">League placements are provisional until qualification is finalised.</p></section>
 <section id="weekly-results" class="view-page" hidden><div class="section-head"><div><span class="kicker">SEASON NINE</span><h2>Weekly event leaderboard</h2><p>Filter overall results or by the league played that week.</p></div><span class="tag" id="weekly-result-status">Awaiting event</span></div><div class="result-filters"><label class="event-select">Event<select id="results-week"></select></label><label class="event-select">League<select id="results-league"></select></label><label class="event-select">Player<input type="search" id="weekly-player-search" placeholder="Search gamertag"></label></div><div class="table-scroll"><table class="weekly-score-table"><thead><tr><th>Pos</th><th>Player</th><th>Event league</th><th>R1</th><th>R2</th><th>Total</th><th>Points</th><th>League movement</th></tr></thead><tbody id="weekly-result-rows"></tbody></table></div><p class="note">Weekly ties share a finishing position unless an official tiebreak is confirmed. League movements are published after the event is finalised.</p></section><section id="leagues" class="view-page" hidden><div class="section-head"><div><span class="kicker">SNAKES &amp; LADDERS</span><h2>Sub-leagues</h2><p id="league-caption">Players will be assigned after the qualifying event.</p></div></div><div class="season-art-panel"><img src="league-artwork.webp" alt="Official Season Nine artwork showing all seven planned sub-leagues" width="1920" height="1080" loading="lazy"><div class="season-art-copy"><span class="kicker">SEASON NINE</span><h3>Snakes &amp; Ladders</h3><p>Seven planned sub-leagues. The top two have 12 places each and the remaining five have 10 each. Final capacities are confirmed after qualifying.</p></div></div><nav class="league-jumps" id="league-jumps" aria-label="Jump to league table"></nav><p class="note">League-earned points are the points won while playing in that league. Overall points follow the player across all finalised events. The league champion and carry-over rules are not confirmed.</p><div id="league-grid" class="league-grid"></div><div class="panel" id="season-standings"><div class="section-head"><div><h3>Overall season standings</h3><p id="standings-note">Points from finalised weekly events.</p></div><div class="result-filters"><label class="event-select" for="standings-league">League<select id="standings-league"></select></label><label class="event-select">Player<input type="search" id="standings-player-search" placeholder="Search gamertag"></label></div></div><div class="table-scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Platform</th><th>Current league</th><th>Events</th><th>Points</th></tr></thead><tbody id="standings-rows"></tbody></table></div></div></section>
-<section id="players" class="view-page" hidden><div class="section-head"><div><span class="kicker">SEASON NINE · SNAKES &amp; LADDERS</span><h2>Player cards</h2><p>Choose a card to see a player's qualifying results, season statistics and league history.</p></div></div><div class="card-filters"><label>Search players<input type="search" id="directory-search" placeholder="Gamertag or approved name"></label><label>Platform<select id="directory-platform"><option value="All">All platforms</option><option>PlayStation</option><option>PC</option><option>Xbox</option><option>Not specified</option></select></label><label>League<select id="directory-league"><option value="All">All leagues</option><option value="Qualifying">Awaiting placement</option><option>Legends League</option><option>Rising Stars League</option><option>Galaxy League</option><option>Padawan League</option><option>Highland League</option><option>Farmers League</option><option>Anchors League</option><option value="Removed">Removed</option></select></label></div><div class="card-directory-note"><span class="muted" id="directory-count" aria-live="polite"></span><p>Generic golfer imagery · Weekly stats and movement from finalised events only.</p></div><div id="directory-rows" class="directory-grid"></div><button id="directory-more" class="button secondary" type="button" hidden>Show more players</button></section><section id="tour-records" class="records-section view-page" hidden><div class="section-head"><div><h2>Tour records</h2><p>Confirmed Season Nine results, movements and achievements.</p></div></div><nav class="records-nav" aria-label="Tour records"><a href="#league-movements">League movements</a><a href="#hall-of-fame">Hall of Fame</a><a href="#player-stats">Player statistics</a><a href="#results-archive">Results archive</a><a href="#course-records">Course records</a><a href="#season-history">Season history</a></nav><div id="records-overview" class="records-overview"><div class="home-grid"><a class="home-link" href="#league-movements"><span><strong>Promotion &amp; relegation</strong><small>Confirmed movement between leagues.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#hall-of-fame"><span><strong>Hall of Fame</strong><small>Event winners and season champions.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#player-stats"><span><strong>Player statistics</strong><small>Wins, averages and best rounds.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#results-archive"><span><strong>Results archive</strong><small>Finalised events from Season Nine.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#course-records"><span><strong>Course records</strong><small>Best rounds and event totals by course.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#season-history"><span><strong>Season history</strong><small>Archived complete seasons.</small></span><span aria-hidden="true">→</span></a></div></div>
-<div id="league-movements" hidden class="records-section"><div class="section-head"><div><h3>Promotion &amp; relegation tracker</h3><p>Changes approved when each event is finalised.</p></div><label class="event-select">Event<select id="movement-week"></select></label></div><div class="move-counts" id="movement-counts"></div><div id="movement-list" class="record-list"></div></div>
+<section id="players" class="view-page" hidden><div class="section-head"><div><span class="kicker">SEASON NINE · SNAKES &amp; LADDERS</span><h2>Player cards</h2><p>Choose a card to see a player's qualifying results, season statistics and league history.</p></div></div><div class="card-filters"><label>Search players<input type="search" id="directory-search" placeholder="Gamertag or approved name"></label><label>Platform<select id="directory-platform"><option value="All">All platforms</option><option>PlayStation</option><option>PC</option><option>Xbox</option><option>Not specified</option></select></label><label>League<select id="directory-league"><option value="All">All leagues</option><option value="Qualifying">Awaiting placement</option><option>Legends League</option><option>Rising Stars League</option><option>Galaxy League</option><option>Padawan League</option><option>Highland League</option><option>Farmers League</option><option>Anchors League</option><option value="Removed">Removed</option></select></label></div><div class="card-directory-note"><span class="muted" id="directory-count" aria-live="polite"></span><p>Generic golfer imagery · Weekly stats and movement from finalised events only.</p></div><div id="directory-rows" class="directory-grid"></div><button id="directory-more" class="button secondary" type="button" hidden>Show more players</button></section><section id="tour-records" class="records-section view-page" hidden><div class="section-head"><div><h2>Tour records</h2><p>Confirmed Season Nine results, movements and achievements.</p></div></div><nav class="records-nav" aria-label="Tour records"><a href="#weekly-recap">Weekly recap</a><a href="#league-movements">League movements</a><a href="#hall-of-fame">Hall of Fame</a><a href="#player-stats">Player statistics</a><a href="#results-archive">Results archive</a><a href="#course-records">Course records</a><a href="#season-history">Season history</a></nav><div id="records-overview" class="records-overview"><div class="home-grid"><a class="home-link" href="#weekly-recap"><span><strong>Weekly tour recap</strong><small>Winners, best rounds and confirmed league movements.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#league-movements"><span><strong>Promotion &amp; relegation</strong><small>Confirmed movement between leagues.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#hall-of-fame"><span><strong>Hall of Fame</strong><small>Event winners and season champions.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#player-stats"><span><strong>Player statistics</strong><small>Wins, averages and best rounds.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#results-archive"><span><strong>Results archive</strong><small>Finalised events from Season Nine.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#course-records"><span><strong>Course records</strong><small>Best rounds and event totals by course.</small></span><span aria-hidden="true">→</span></a><a class="home-link" href="#season-history"><span><strong>Season history</strong><small>Archived complete seasons.</small></span><span aria-hidden="true">→</span></a></div></div>
+<div id="weekly-recap" hidden class="records-section"><div class="section-head"><div><h3>Weekly tour recap</h3><p>Event highlights generated from finalised results.</p></div></div><div class="recap-toolbar"><label class="event-select">Select event<select id="recap-week"></select></label><button type="button" id="recap-copy" class="button secondary" disabled>Copy recap for Discord</button></div><p class="note" id="recap-copy-status" role="status"></p><textarea id="recap-copy-text" class="recap-copy-text" aria-label="Recap text to copy" readonly hidden></textarea><div id="recap-content"></div></div><div id="league-movements" hidden class="records-section"><div class="section-head"><div><h3>Promotion &amp; relegation tracker</h3><p>Changes approved when each event is finalised.</p></div><label class="event-select">Event<select id="movement-week"></select></label></div><div class="move-counts" id="movement-counts"></div><div id="movement-list" class="record-list"></div></div>
 <div id="hall-of-fame" hidden class="records-section" style="margin-top:42px"><div class="section-head"><div><h3>Hall of Fame</h3><p>Official event leaders, Major results and season champions.</p></div></div><div id="champion-list" class="record-grid"></div><div id="event-honours" class="record-grid" style="margin-top:12px"></div></div>
 <div id="player-stats" hidden class="records-section" style="margin-top:42px"><div class="section-head"><div><h3>Player statistics</h3><p>Based on completed, finalised weekly events. Qualifying is excluded.</p></div></div><div class="result-filters"><label class="event-select">Player<input type="search" id="stats-search" placeholder="Search gamertag"></label><label class="event-select">Sort by<select id="stats-sort"><option value="wins">Event wins</option><option value="top5">Top-five finishes</option><option value="average">Average round score</option><option value="best">Best round</option><option value="events">Events completed</option></select></label></div><div class="table-scroll"><table class="stat-table"><thead><tr><th>Player</th><th>Events</th><th>Wins / tied 1sts</th><th>Top 5</th><th>Average round</th><th>Best round</th></tr></thead><tbody id="stats-rows"></tbody></table></div><p class="note">Wins include shared first places; top-five finishes use the published overall finishing position. Scores are relative to par.</p></div>
 <div id="results-archive" hidden class="records-section" style="margin-top:42px"><div class="section-head"><div><h3>Results archive</h3><p>Completed and finalised events from Season Nine.</p></div><span class="tag" id="archive-count"></span></div><div id="archive-list" class="record-list"></div><p class="note">Complete season snapshots are available under <a href="#season-history">Season history</a> when archived.</p></div>
@@ -202,7 +253,7 @@ button.collectible-card:focus-visible{outline:3px solid var(--teal);outline-offs
 <details><summary>What if I miss events?</summary><p>Three consecutive missed weeks result in removal from the league and forfeiture of points.</p></details>
 </div></div></section>
 <section id="announcements" class="view-page" hidden><div class="section-head"><div><h2>Announcements</h2><p>Official tour updates.</p></div></div><div id="news-list"></div></section>
-</div></main><footer><div class="brand"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early1981's World of Golf</strong><small>Independent PGA TOUR 2K25 community</small></span></div><a href="admin.html">Admin sign in</a><a href="#home">Home</a></footer><dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><span id="profile-platform" class="kicker"></span><h2 id="profile-title"></h2></div><button type="button" id="close-profile" class="button secondary" aria-label="Close player profile">Close ×</button></div><div class="profile-card-layout"><div id="profile-card"></div><div class="metrics profile-metrics" id="profile-stats"></div></div><h3>Last five completed events</h3><div id="profile-form" class="form-strip"></div><h3>League movement history</h3><div id="profile-movements" class="panel"></div><h3>League points breakdown</h3><div id="profile-league-points" class="league-points-summary"></div><h3>Qualifying results</h3><div id="profile-qualifying" class="panel"></div><h3>Weekly results</h3><div class="table-scroll"><table class="profile-history-table"><thead><tr><th>Event</th><th>League</th><th>Pos</th><th>R1</th><th>R2</th><th>Total</th><th>Points</th><th>Status</th></tr></thead><tbody id="profile-history"></tbody></table></div><p class="note">* Provisional points do not count towards season standings until finalised. Weekly positions shown are overall event positions.</p></dialog>
+</div></main><footer><div class="brand"><img src="assets/early1981-logo.webp" alt="EARLY1981"><span><strong>Early1981's World of Golf</strong><small>Independent PGA TOUR 2K25 community</small></span></div><a href="admin.html">Admin sign in</a><a href="#home">Home</a></footer><dialog id="profile-dialog" aria-labelledby="profile-title"><div class="profile-head"><div><span id="profile-platform" class="kicker"></span><h2 id="profile-title"></h2></div><button type="button" id="close-profile" class="button secondary" aria-label="Close player profile">Close ×</button></div><div class="profile-card-layout"><div id="profile-card"></div><div class="metrics profile-metrics" id="profile-stats"></div></div><div class="insights-head"><h3>Player achievements</h3><span id="achievement-count" class="tag"></span></div><p class="note">Unlock badges through confirmed results and league movement.</p><div class="achievement-grid" id="profile-achievements"></div><div class="insights-head"><h3>Performance graphs</h3></div><div class="profile-graph-grid" id="profile-graphs"></div><details class="graph-table-details" id="profile-graph-data" hidden><summary>View exact chart data</summary><div id="profile-graph-table"></div></details><h3>Last five completed events</h3><div id="profile-form" class="form-strip"></div><h3>League movement history</h3><div id="profile-movements" class="panel"></div><h3>League points breakdown</h3><div id="profile-league-points" class="league-points-summary"></div><h3>Qualifying results</h3><div id="profile-qualifying" class="panel"></div><h3>Weekly results</h3><div class="table-scroll"><table class="profile-history-table"><thead><tr><th>Event</th><th>League</th><th>Pos</th><th>R1</th><th>R2</th><th>Total</th><th>Points</th><th>Status</th></tr></thead><tbody id="profile-history"></tbody></table></div><p class="note">* Provisional points do not count towards season standings until finalised. Weekly positions shown are overall event positions.</p></dialog>
 <script>
 const TOUR_API=(()=>{
  const base='https://qweblaaktpeqmjjmtsep.supabase.co';
@@ -585,6 +636,7 @@ function renderProfile(id){
  $("profile-stats").innerHTML=`<div><small>SEASON POINTS</small><strong>${p.points}</strong></div><div><small>FINALISED EVENTS COMPLETED</small><strong>${p.events}</strong></div><div><small>QUALIFYING POSITION</small><strong>${q?.rank??"—"}</strong></div>`;
  const stats=TOUR_RECORDS.statistics(currentData).find(x=>x.id===id);
  $("profile-card").innerHTML=playerCard(p,stats,false);
+ renderProfileInsights(p);
  $("profile-stats").innerHTML+=`<div><small>WINS / TIED 1STS</small><strong>${stats?.wins??0}</strong></div><div><small>TOP 5 FINISHES</small><strong>${stats?.top5??0}</strong></div><div><small>AVG. ROUND / BEST ROUND</small><strong>${stats?formatAverage(stats.average)+" / "+fmt(stats.best):"—"}</strong></div>`;
  $("profile-qualifying").innerHTML=q?`<div class="profile-score-line"><div><small>Round 1</small><strong>${fmt(q.r1)}</strong></div><div><small>Round 2</small><strong>${fmt(q.r2)}</strong></div><div><small>Total</small><strong>${fmt(q.total)}</strong></div></div><p class="note">${q.ambiguous?"Admin decision needed":q.overflow?"Awaiting league capacity":q.league?esc(q.league)+(currentData.finalised?" · Initial league":" · Provisional placement"):"Awaiting both qualifying rounds"}</p>`:'<p class="note">Joined the season after qualifying.</p>';
  $("profile-history").innerHTML=p.history.map(w=>`<tr><td><strong>${esc(TOUR_WEEKS.label(w.week))}</strong><div class="schedule-detail">${esc(w.event||"")}</div></td><td>${esc(w.league)}</td><td>${w.rank??"—"}</td><td>${fmt(w.r1)}</td><td>${fmt(w.r2)}</td><td class="score">${fmt(w.total)}</td><td>${w.points??"—"}${w.final?"":"*"}</td><td>${w.final?"Final":"Provisional"}${w.final&&w.removed?" · Removed":w.final&&w.nextLeague!==w.league?" · "+esc(w.nextLeague):""}</td></tr>`).join("")||'<tr><td colspan="8" class="empty">No weekly event history yet.</td></tr>';
@@ -783,9 +835,200 @@ $("history-download").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([JSON.stringify({format:"ewog-season-archive-v1",season:a.season,title:a.title,revision:a.revision,archivedAt:a.archived_at,payload:a.payload},null,2)],{type:"application/json"}));
  const link=document.createElement("a");link.href=url;link.download="ewog-season-"+a.season+"-archive.json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
-function renderRecords(){renderMovements();renderHonours();renderStats();renderArchive();renderCourseRecords()}
-const VIEWS={"home":"Home","qualifying":"Qualifying","weekly-results":"Weekly results","leagues":"Leagues","players":"Player cards","conditions":"Course conditions","season":"Season hub","rules":"Rules & registration","announcements":"Announcements","tour-records":"Tour records","league-movements":"League movements","hall-of-fame":"Hall of Fame","player-stats":"Player statistics","results-archive":"Results archive","course-records":"Course records","season-history":"Season history","faq":"FAQ"};
-const RECORD_PAGES=["league-movements","hall-of-fame","player-stats","results-archive","course-records","season-history"];
+// Read-only insights: all awards and plots are derived from the saved season state.
+const TOUR_INSIGHTS=(()=>{
+ const qualified=d=>{
+  const q=rankPlayers(d.players||[],window.TOUR_RULES.sizesFor(d));
+  return d.finalised===true&&!q.boundaryTie&&!q.overflow;
+ };
+ const complete=row=>Number.isSafeInteger(row?.r1)&&Number.isSafeInteger(row?.r2);
+ const movement=row=>{
+  if(row?.removed)return "Removed";
+  const from=TOUR_COMP.leagueNames.indexOf(row?.league),to=TOUR_COMP.leagueNames.indexOf(row?.nextLeague);
+  return from<0||to<0||from===to?"":to<from?"Promoted":"Relegated";
+ };
+ function achievements(d,p){
+  const finished=p.history.filter(w=>w.final&&complete(w));
+  const promotions=p.history.filter(w=>w.final&&movement(w)==="Promoted").length;
+  const wins=finished.filter(w=>w.rank===1).length,leagueWins=finished.filter(w=>w.leagueRank===1).length;
+  const unlocked=(id,title,icon,description,value,goal=1)=>({id,title,icon,description,value,goal,earned:value>=goal});
+  return [
+   unlocked("qualified","League qualified","◆","Earn a confirmed qualifying league place.",qualified(d)&&complete(p.qualifying)&&p.qualifying.league?1:0),
+   unlocked("debut","Tour debut","⚑","Complete a finalised weekly event.",finished.length),
+   unlocked("top-five","Top five","★","Finish in the overall top five.",finished.filter(w=>w.rank<=5&&w.rank!==null).length),
+   unlocked("league-win","League winner","♜","Finish first or tied first in your event league.",leagueWins),
+   unlocked("tour-win","Tour winner","♛","Finish first or tied first overall.",wins),
+   unlocked("promotion","Up the ladder","↑","Earn a confirmed league promotion.",promotions),
+   unlocked("climber","Ladder climber","⇈","Earn three confirmed league promotions.",promotions,3),
+   unlocked("major","Major champion","✦","Win or share first place overall in Week 5.",finished.some(w=>w.week===5&&w.rank===1)?1:0),
+   unlocked("regular","Season regular","✓","Complete five finalised weekly events.",finished.length,5),
+   unlocked("full-season","Full season","✪","Complete all ten finalised weekly events.",finished.length,10),
+   unlocked("finale","Finale winner","✶","Win or share first place overall in Week 10.",finished.some(w=>w.week===10&&w.rank===1)?1:0)
+  ];
+ }
+ function timeline(d,p){
+  let points=0;
+  const confirmed=p.history.filter(w=>w.final).sort((a,b)=>a.week-b.week);
+  const rows=[];
+  if(qualified(d)&&p.qualifying&&complete(p.qualifying)){
+   rows.push({label:"Q",event:"Qualifying",r1:p.qualifying.r1,r2:p.qualifying.r2,points:null,league:p.qualifying.league||null,removed:false});
+  }
+  for(const w of confirmed){
+   if(complete(w)&&Number.isFinite(w.points))points+=w.points;
+   if(w.removed)points=0;
+   const league=w.removed?"Removed":w.nextLeague||w.league;
+   rows.push({label:"W"+w.week,event:TOUR_WEEKS.label(w.week),r1:complete(w)?w.r1:null,r2:complete(w)?w.r2:null,points,league,removed:!!w.removed});
+  }
+  return rows;
+ }
+ function recapEvents(d){
+  const out=TOUR_RECORDS.finalWeeks(d).map(w=>({value:String(w.week),label:TOUR_WEEKS.label(w.week)+(w.name?" — "+w.name:"")}));
+  if(qualified(d))out.unshift({value:"0",label:"Qualifying"});
+  return out;
+ }
+ function recap(d,value){
+  const isQual=value==="0";
+  const w=isQual?null:TOUR_RECORDS.finalWeeks(d).find(w=>String(w.week)===value);
+  if(isQual?!qualified(d):!w)return null;
+  const roster=isQual?d.players:TOUR_COMP.roster(w);
+  const rankedRows=isQual?rankPlayers(roster,window.TOUR_RULES.sizesFor(d)).rows:TOUR_COMP.rank(roster);
+  const completed=rankedRows.filter(complete),leaders=completed.filter(p=>p.rank===1),podium=completed.filter(p=>p.rank<=3);
+  const best=completed.length?Math.min(...completed.flatMap(p=>[p.r1,p.r2])):null;
+  const bestRows=best===null?[]:completed.flatMap(p=>[1,2].filter(r=>p["r"+r]===best).map(round=>({player:p,round})));
+  const courseNames=[...new Set((isQual?d.conditions:w.conditions||[]).map(c=>String(c?.course||"").trim()).filter(c=>c&&!/^(tbc|unknown|to be confirmed|—)$/i.test(c)))];
+  const leagueRows=TOUR_COMP.leagueNames.map(name=>{
+   if(isQual){return {name,count:completed.filter(p=>p.league===name).length,leaders:[]}}
+   const players=roster.filter(p=>p.league===name);
+   const ranked=TOUR_COMP.rank(players).filter(complete);
+   return {name,count:players.length,leaders:ranked.filter(p=>p.rank===1)};
+  }).filter(l=>l.count>0);
+  const moves=isQual?[]:TOUR_RECORDS.moves(d,w.week)||[];
+  // Standings at this event, not the latest standings. Saved awarded points are never multiplied or re-scored.
+  const asOf=isQual?[]:TOUR_COMP.standings({...d,weeks:TOUR_RECORDS.finalWeeks(d).filter(old=>old.week<=w.week)}).filter(p=>p.events>0);
+  const seasonLeaders=asOf.length?asOf.filter(p=>p.points===asOf[0].points):[];
+  return {
+   isQual,week:isQual?0:w.week,title:isQual?"Qualifying":TOUR_WEEKS.label(w.week)+(w.name?" — "+w.name:""),
+   dates:isQual?"4–10 January 2027":TOUR_WEEKS.dateRange(w),courseNames,
+   entered:roster.length,completed:completed.length,leaders,podium,best,bestRows,leagueRows,moves,seasonLeaders
+  };
+ }
+ return {qualified,complete,movement,achievements,timeline,recapEvents,recap};
+})();
+
+function chartSvg({rows,series,leagueAxis=false,includeZero=false}){
+ const data=rows.map((r,i)=>({label:r.label,values:series.map(s=>s.values[i])}));
+ const values=data.flatMap(r=>r.values).filter(Number.isFinite);
+ if(!values.length)return '<div class="graph-empty">Waiting for confirmed results.</div>';
+ const w=680,h=leagueAxis?310:224,left=leagueAxis?103:55,right=20,top=15,bottom=38;
+ const x=i=>left+(data.length===1?(w-left-right)/2:i/(data.length-1)*(w-left-right));
+ let low=Math.min(...values),high=Math.max(...values),ticks=[];
+ if(leagueAxis){
+  const labels=TOUR_COMP.leagueNames.map(n=>n.replace(/ League$/,"")).concat(values.includes(7)?["Removed"]:[]);
+  low=0;high=labels.length-1;ticks=labels.map((label,v)=>({label,v}));
+ }else{
+  if(includeZero)low=Math.min(0,low);
+  if(low===high){if(includeZero)high=low+1;else{low--;high++}}
+  const step=Math.max(1,Math.ceil((high-low)/4));
+  low=Math.floor(low/step)*step;high=Math.ceil(high/step)*step;
+  for(let v=low;v<=high;v+=step)ticks.push({v,label:includeZero?String(v):fmt(v)});
+ }
+ const y=v=>top+(leagueAxis?(v-low)/(high-low):(high-v)/(high-low))*(h-top-bottom);
+ const grid=ticks.map(t=>`<line x1="${left}" x2="${w-right}" y1="${y(t.v)}" y2="${y(t.v)}" class="graph-gridline"/><text x="${left-9}" y="${y(t.v)+4}" text-anchor="end" class="graph-axis-label">${esc(t.label)}</text>`).join("");
+ const labels=data.map((r,i)=>`<text x="${x(i)}" y="${h-12}" text-anchor="middle" class="graph-axis-label">${esc(r.label)}</text>`).join("");
+ const paths=series.map((s,j)=>{
+  let points=[],paths=[];
+  data.forEach((r,i)=>{const v=r.values[j];if(Number.isFinite(v)){points.push([x(i),y(v)])}else if(points.length){paths.push(points);points=[]}});
+  if(points.length)paths.push(points);
+  const lines=paths.filter(p=>p.length>1).map(p=>`<polyline class="graph-data-line" stroke="${s.color}" points="${p.map(pair=>pair.join(",")).join(" ")}"/>`).join("");
+  const dots=data.map((r,i)=>{
+   const v=r.values[j];if(!Number.isFinite(v))return "";
+   const label=leagueAxis?(v===7?"Removed":TOUR_COMP.leagueNames[v]):includeZero?v:fmt(v);
+   return `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${s.color}" class="graph-dot"><title>${esc(r.label+" · "+s.name+": "+label)}</title></circle>`;
+  }).join("");
+  return lines+dots;
+ }).join("");
+ return `<div class="graph-scroll" tabindex="0" aria-label="Scroll chart horizontally if necessary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(series.map(s=>s.name).join(" and ")+" by finalised event. Exact values are in the chart data table.")}">${grid}${labels}${paths}</svg></div><div class="graph-legend">${series.map(s=>`<span><i class="legend-dot" style="--series:${s.color}" aria-hidden="true"></i>${esc(s.name)}</span>`).join("")}</div>`;
+}
+function renderProfileInsights(p){
+ const badges=TOUR_INSIGHTS.achievements(currentData,p),earned=badges.filter(b=>b.earned).length;
+ $("achievement-count").textContent=earned+" / "+badges.length+" unlocked";
+ const badgeMarkup=badges.map(b=>`<div class="achievement ${b.earned?"earned":"locked"}"><span class="achievement-icon" aria-hidden="true">${b.icon}</span><div><strong>${esc(b.title)}</strong><small>${esc(b.description)}</small><small class="achievement-state">${b.earned?"Unlocked":b.goal>1?Math.min(b.value,b.goal)+" / "+b.goal:"Locked"}</small></div></div>`).join("");
+ if($("profile-achievements").dataset.markup!==badgeMarkup){$("profile-achievements").innerHTML=badgeMarkup;$("profile-achievements").dataset.markup=badgeMarkup}
+ const rows=TOUR_INSIGHTS.timeline(currentData,p);
+ const series=(name,color,values)=>({name,color,values});
+ const leagueValue=r=>r.league==="Removed"?7:TOUR_COMP.leagueNames.includes(r.league)?TOUR_COMP.leagueNames.indexOf(r.league):null;
+ const panels=[
+  ["Round scores","Relative to par; lower scores are better. Includes confirmed qualifying and completed weekly events.",chartSvg({rows,series:[series("Round 1","#e8c45d",rows.map(r=>r.r1)),series("Round 2","#83b5b0",rows.map(r=>r.r2))]})],
+  ["Season points","Cumulative saved weekly points, with any confirmed point forfeiture reflected.",chartSvg({rows:rows.filter(r=>r.label!=="Q"),series:[series("Overall points","#e8c45d",rows.filter(r=>r.label!=="Q").map(r=>r.points))],includeZero:true})],
+  ["League progression","Confirmed league after each finalised event. Legends is the highest tier.",chartSvg({rows,series:[series("League after event","#83b5b0",rows.map(leagueValue))],leagueAxis:true})]
+ ];
+ const chartMarkup=panels.map(([title,caption,chart])=>`<article class="graph-panel"><h4>${esc(title)}</h4><p class="note">${esc(caption)}</p>${chart}</article>`).join("");
+ if($("profile-graphs").dataset.markup!==chartMarkup){$("profile-graphs").innerHTML=chartMarkup;$("profile-graphs").dataset.markup=chartMarkup}
+ $("profile-graph-data").hidden=!rows.length;
+ const table=`<div class="table-scroll"><table><thead><tr><th>Event</th><th>R1</th><th>R2</th><th>Overall points to date</th><th>League after event</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.event)}</td><td>${fmt(r.r1)}</td><td>${fmt(r.r2)}</td><td>${r.points??"—"}</td><td>${esc(r.league||"—")}</td></tr>`).join("")}</tbody></table></div>`;
+ if($("profile-graph-table").dataset.markup!==table){$("profile-graph-table").innerHTML=table;$("profile-graph-table").dataset.markup=table}
+}
+let recapChoice=null,recapPinned=false,recapText="";
+function recapPlain(r){
+ const who=p=>p.name;
+ const names=list=>list.map(who).join(", ");
+ const lines=["Early1981's World of Golf — "+r.title,r.dates+(r.courseNames.length?" · "+r.courseNames.join(" / "):""),
+  r.completed+" of "+r.entered+" players completed both rounds.",
+  r.leaders.length?"Overall "+(r.leaders.length>1?"tied winners":"winner")+": "+names(r.leaders)+" ("+fmt(r.leaders[0].total)+")":"No completed scores.",
+  "Podium: "+(r.podium.map(p=>"#"+p.rank+" "+p.name+" "+fmt(p.total)).join("; ")||"—"),
+  "Best round: "+(r.best===null?"—":fmt(r.best)+" · "+r.bestRows.map(x=>x.player.name+" (R"+x.round+")").join(", "))];
+ if(r.isQual){lines.push("Confirmed placements:",...r.leagueRows.map(l=>l.name+": "+l.count));}
+ else{
+  lines.push("League event winners:",...r.leagueRows.map(l=>l.name+": "+(l.leaders.length?names(l.leaders)+" ("+fmt(l.leaders[0].total)+")":"No completed scores")));
+  for(const kind of ["Promoted","Relegated","Removed"]){const moves=r.moves.filter(m=>m.kind===kind);lines.push(kind+": "+(moves.map(m=>m.name+" ("+m.league+(kind==="Removed"?"":(" → "+m.nextLeague))+")").join(", ")||"None"))}
+  if(r.week===5)lines.push("Major week: no promotion or relegation.");
+  if(r.seasonLeaders.length)lines.push("Overall points leader"+(r.seasonLeaders.length>1?"s":"")+" after this week: "+names(r.seasonLeaders)+" · "+r.seasonLeaders[0].points+" pts");
+ }
+ lines.push("Full results: "+location.origin+location.pathname+"#weekly-recap");
+ return lines.join("\n").replace(/@/g,"@\u200b");
+}
+function renderRecap(){
+ const opts=TOUR_INSIGHTS.recapEvents(currentData);
+ if(!recapPinned||!opts.some(o=>o.value===recapChoice)){recapChoice=opts.at(-1)?.value??null;recapPinned=false}
+ const oldChoice=$("recap-week").value;
+ const recOptions=opts.length?opts.map(o=>[o.value,o.label]):[["","No finalised events"]];
+ setOptions($("recap-week"),recOptions,recapChoice??"");
+ $("recap-week").disabled=!opts.length;
+ const r=recapChoice===null?null:TOUR_INSIGHTS.recap(currentData,recapChoice);
+ $("recap-copy").disabled=!r;
+ if(oldChoice!==$("recap-week").value){$("recap-copy-status").textContent="";$("recap-copy-text").hidden=true}
+ if(!r){
+  recapText="";$("recap-content").innerHTML='<article class="panel"><h3>Season Nine is getting ready</h3><p class="muted">The qualifying recap will appear here when results and league placements are finalised. Each weekly recap will follow automatically.</p><a class="button secondary" href="#qualifying">View qualifying leaderboard</a></article>';return;
+ }
+ const links=list=>list.map(p=>playerLink(p)).join(" <span aria-hidden='true'>·</span> ");
+ const scoreRows=r.podium.map(p=>`<div class="recap-item"><span>#${p.rank} · ${playerLink(p)}</span><strong>${fmt(p.total)}</strong></div>`).join("")||'<p class="note">No completed scores.</p>';
+ const leagueRows=r.leagueRows.map(l=>`<div class="recap-item"><div><strong>${esc(l.name)}</strong><div class="recap-names">${r.isQual?esc(l.count+" placed"):l.leaders.length?links(l.leaders):"No completed scores"}</div></div>${!r.isQual&&l.leaders.length?`<strong>${fmt(l.leaders[0].total)}</strong>`:""}</div>`).join("")||'<p class="note">No confirmed league results.</p>';
+ const moveLabel={Promoted:"↑ Promoted",Relegated:"↓ Relegated",Removed:"Removed"};
+ const moveRows=["Promoted","Relegated","Removed"].map((kind,i)=>{
+  const list=r.moves.filter(m=>m.kind===kind);
+  return `<h5 class="recap-group ${["move-up","move-down","move-out"][i]}">${moveLabel[kind]} · ${list.length}</h5>${list.map(p=>`<div class="recap-item"><div>${playerLink(p)}<div class="schedule-detail">${esc(p.league)}${kind==="Removed"?"":" → "+esc(p.nextLeague)}</div></div></div>`).join("")||'<p class="note">None</p>'}`;
+ }).join("");
+ const bestRows=r.bestRows.map(x=>`<div class="recap-item"><span>${playerLink(x.player)} · R${x.round}</span><strong>${fmt(r.best)}</strong></div>`).join("")||'<p class="note">No completed scores.</p>';
+ const standings=r.seasonLeaders.length?`<div class="recap-names">${links(r.seasonLeaders)}</div><p class="note">${r.seasonLeaders[0].points} overall pts after ${esc(TOUR_WEEKS.label(r.week))}.</p>`:'<p class="note">No published season points yet.</p>';
+ $("recap-content").innerHTML=`<div class="recap-hero"><span class="kicker">FINALISED RESULTS</span><h3>${esc(r.title)}</h3><p class="recap-meta">${esc(r.dates)}${r.courseNames.length?" · "+esc(r.courseNames.join(" / ")):""}</p><p class="recap-meta">${r.leaders.length>1?"Shared first place":r.leaders.length?"Overall winner":"No completed scores"}</p><div class="recap-winners">${links(r.leaders)||"—"}${r.leaders.length?`<span>${fmt(r.leaders[0].total)}</span>`:""}</div></div><div class="recap-stats"><div><small>COMPLETED</small><strong>${r.completed} / ${r.entered}</strong></div><div><small>BEST ROUND</small><strong>${fmt(r.best)}</strong></div><div><small>${r.isQual?"LEAGUES FILLED":"LEAGUE MOVES"}</small><strong>${r.isQual?r.leagueRows.length:r.moves.filter(m=>m.kind!=="Removed").length}</strong></div></div><div class="recap-columns"><article class="recap-panel"><h4>Overall podium</h4>${scoreRows}</article><article class="recap-panel"><h4>${r.isQual?"Confirmed league placements":"League event winners"}</h4>${leagueRows}</article><article class="recap-panel"><h4>Best round</h4>${bestRows}</article>${r.isQual?"":`<article class="recap-panel"><h4>Overall season leader</h4>${standings}</article><article class="recap-panel"><h4>League movements</h4>${r.week===5?'<p class="note">Major week — no promotion or relegation.</p>':""}${moveRows}</article>`}</div><p class="note">Ties share the published finishing position. The recap uses saved results, not estimated points or projected movements.</p><div class="recap-footer"><button type="button" class="button secondary" data-recap-results="${r.week}">View full event results →</button><a class="button secondary" href="#leagues">League standings →</a></div>`;
+ recapText=recapPlain(r);
+ if(!$("recap-copy-text").hidden)$("recap-copy-text").value=recapText;
+}
+$("recap-week").addEventListener("change",e=>{recapPinned=true;recapChoice=e.target.value;$("recap-copy-status").textContent="";$("recap-copy-text").hidden=true;renderRecap()});
+$("recap-copy").addEventListener("click",async()=>{
+ if(!recapText)return;
+ try{await navigator.clipboard.writeText(recapText);$("recap-copy-status").textContent="Copied — ready to paste into Discord.";$("recap-copy-text").hidden=true}
+ catch{$("recap-copy-text").hidden=false;$("recap-copy-text").value=recapText;$("recap-copy-text").focus();$("recap-copy-text").select();$("recap-copy-status").textContent="Copy the selected recap text manually."}
+});
+$("recap-content").addEventListener("click",e=>{
+ const button=e.target.closest("[data-recap-results]");if(!button)return;
+ if(button.dataset.recapResults==="0"){goTo("qualifying");return}
+ resultsWeek=button.dataset.recapResults;resultLeague="Overall";$("weekly-player-search").value="";renderCompetition();goTo("weekly-results");
+});
+
+function renderRecords(){renderMovements();renderHonours();renderStats();renderArchive();renderCourseRecords();renderRecap()}
+const VIEWS={"home":"Home","qualifying":"Qualifying","weekly-results":"Weekly results","leagues":"Leagues","players":"Player cards","conditions":"Course conditions","season":"Season hub","rules":"Rules & registration","announcements":"Announcements","tour-records":"Tour records","weekly-recap":"Weekly recap","league-movements":"League movements","hall-of-fame":"Hall of Fame","player-stats":"Player statistics","results-archive":"Results archive","course-records":"Course records","season-history":"Season history","faq":"FAQ"};
+const RECORD_PAGES=["weekly-recap","league-movements","hall-of-fame","player-stats","results-archive","course-records","season-history"];
 const MAIN_PAGES=["qualifying","weekly-results","leagues","players","conditions","season","rules","announcements","tour-records"];
 const ALIASES={"leaderboards":"qualifying","season-standings":"leagues","news":"announcements","faq":"rules"};
 function getRoute(hash){
