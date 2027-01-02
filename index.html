@@ -180,7 +180,8 @@ const TOUR_API=(()=>{
  async function approved(token,user){const rows=await request('/rest/v1/tour_admins?user_id=eq.'+encodeURIComponent(user)+'&select=user_id',{token});return Array.isArray(rows)&&rows.some(r=>r.user_id===user)}
  const archiveList=()=>request("/rest/v1/tour_season_archives?select=season,title,revision,archived_at&order=season.desc");
  const archivedSeason=season=>request("/rest/v1/tour_season_archives?select=season,title,revision,archived_at,payload&season=eq."+encodeURIComponent(season));
- return {read,save,login,refresh,logout,approved,defaultAnnouncement,archiveList,archivedSeason};
+ const publicNames=()=>request("/rest/v1/rpc/ewog_public_registration_names",{method:"POST",body:{}});
+ return {read,save,login,refresh,logout,approved,defaultAnnouncement,archiveList,archivedSeason,publicNames};
 })();
 
 (function(root){
@@ -459,12 +460,22 @@ $("standings-league").addEventListener("change",e=>{standingsLeague=e.target.val
 $("season").addEventListener("click",e=>{const b=e.target.closest("[data-results-week]");if(!b)return;resultsWeek=b.dataset.resultsWeek;renderCompetition();goTo("weekly-results")});
 
 let directoryLimit=12,selectedProfile=null,profileTrigger=null;
+let approvedNames=new Map();
+function publishedName(p){return approvedNames.get(p.platform+"|"+String(p.name).trim().toLowerCase())||""}
+async function loadApprovedNames(){
+ try{
+  const rows=await TOUR_API.publicNames();
+  if(!Array.isArray(rows))throw Error("Invalid approved names.");
+  approvedNames=new Map(rows.filter(r=>typeof r.display_name==="string"&&typeof r.gamertag_key==="string").map(r=>[r.platform+"|"+r.gamertag_key,r.display_name]));
+ }catch{approvedNames.clear()}
+ renderDirectory();
+}
 function playerLink(p){return `<button type="button" class="player-link" data-profile="${esc(TOUR_COMP.key(p))}">${esc(p.name)}</button>`}
 function renderDirectory(){
  const all=TOUR_PROFILES.directory(currentData),q=$("directory-search").value.trim().toLowerCase(),platform=$("directory-platform").value;
- const rows=all.filter(p=>p.name.toLowerCase().includes(q)&&(platform==="All"||p.platform===platform));
+ const rows=all.filter(p=>(p.name.toLowerCase().includes(q)||publishedName(p).toLowerCase().includes(q))&&(platform==="All"||p.platform===platform));
  $("directory-count").textContent=rows.length+" of "+all.length+" players";
- $("directory-rows").innerHTML=rows.slice(0,directoryLimit).map(p=>`<button type="button" class="directory-card" data-profile="${esc(p.key)}"><span><strong>${esc(p.name)}</strong><small>${esc(p.platform)}</small></span><span aria-hidden="true" class="directory-arrow">→</span></button>`).join("")||'<div class="empty">No matching players.</div>';
+ $("directory-rows").innerHTML=rows.slice(0,directoryLimit).map(p=>`<button type="button" class="directory-card" data-profile="${esc(p.key)}"><span><strong>${esc(p.name)}</strong><small>${esc(p.platform)}${publishedName(p)?" · "+esc(publishedName(p)):""}</small></span><span aria-hidden="true" class="directory-arrow">→</span></button>`).join("")||'<div class="empty">No matching players.</div>';
  $("directory-more").hidden=rows.length<=directoryLimit;
  if(selectedProfile&&$("profile-dialog").open)renderProfile(selectedProfile);
 }
@@ -475,7 +486,7 @@ function renderProfile(id){
  const p=TOUR_PROFILES.profile(currentData,id);
  if(!p){$("profile-dialog").close();return}
  $("profile-title").textContent=p.name;
- $("profile-platform").textContent=p.platform+" · "+(p.removed?"Removed from league":p.league||"Awaiting league placement");
+ $("profile-platform").textContent=p.platform+(publishedName(p)?" · "+publishedName(p):"")+" · "+(p.removed?"Removed from league":p.league||"Awaiting league placement");
  const q=p.qualifying;
  const form=p.history.filter(w=>w.final&&w.rank!==null).slice(-5).reverse();
  $("profile-form").innerHTML=form.length?form.map(w=>`<div class="form-tile"><small>Week ${w.week}</small><strong>#${w.rank}</strong><small>${fmt(w.total)}</small></div>`).join(""):'<p class="note">No completed finalised events yet.</p>';
@@ -738,8 +749,8 @@ $("home-event-link").addEventListener("click",()=>{
  const week=$("home-event-link").dataset.homeWeek;if(week){resultsWeek=week;resultLeague="Overall";$("weekly-player-search").value="";renderCompetition()}
 });
 renderQual();renderLeagueCards(false);renderSeason();renderCompetition();renderDirectory();renderRecords();renderNews([TOUR_API.defaultAnnouncement]);
-renderCountdown();loadCompetition();setInterval(()=>{if(!document.hidden)loadCompetition()},30000);setInterval(()=>{if(!document.hidden)renderCountdown()},60000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadCompetition()});
+renderCountdown();loadCompetition();loadApprovedNames();setInterval(()=>{if(!document.hidden){loadCompetition();loadApprovedNames()}},30000);setInterval(()=>{if(!document.hidden)renderCountdown()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadCompetition();loadApprovedNames()}});
 showRoute();
 window.addEventListener("hashchange",showRoute);
 
